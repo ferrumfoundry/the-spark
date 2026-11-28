@@ -299,6 +299,10 @@ footer{padding:56px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
 
 /* offer brand row (Jakob 2026-11-28: logo on the offer, like X) */
 .offer-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;font-size:23px;margin:0 0 16px}
+.offer-brands{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin:0 0 18px}
+.offer-brands__item{display:flex;flex-direction:column;align-items:center;gap:6px}
+.offer-brands__item img{border-radius:11px;display:block}
+.offer-brands__item span{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;font-size:16.5px}
 .offer-bundle{display:flex;align-items:center;justify-content:center;gap:12px;max-width:520px;margin:0 auto 18px;text-align:left}
 .offer-bundle img{border-radius:50%;display:block;flex:none}
 .offer-bundle p{margin:0;font-size:15.5px;line-height:1.45}
