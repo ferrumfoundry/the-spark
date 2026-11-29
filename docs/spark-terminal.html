@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spark Terminal — one terminal for people who code and build</title>
+<meta name="description" content="Spark Terminal is one terminal that holds the Spark models in one place, each one labeled filtered or not filtered. For people who code and build. Part of the Spark project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF7; --ink:#1A1023; --muted:#5B5470;
+    --red:#E11D48; --violet:#7C3AED;
+    --card:#FFFFFF; --line:#E9E4F5;
+    --term-bg:#17102A; --term-ink:#EDE9FE;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--ink); font-family:'Nunito',sans-serif; line-height:1.6;}
+  .wrap{max-width:880px; margin:0 auto; padding:0 20px;}
+  header{padding:26px 0 6px; display:flex; align-items:center; justify-content:space-between;}
+  .brand{font-family:'Baloo 2',cursive; font-weight:800; font-size:26px; letter-spacing:.2px;}
+  .brand .t{color:var(--violet);}
+  header a.back{color:var(--violet); font-weight:800; text-decoration:none; font-size:15px;}
+  .hero{padding:44px 0 10px; text-align:center;}
+  .hero h1{font-family:'Baloo 2',cursive; font-weight:800; font-size:clamp(38px,7vw,58px); line-height:1.08;}
+  .hero h1 .grad{background:linear-gradient(92deg,var(--red),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .hero p{color:var(--muted); font-size:19px; max-width:640px; margin:16px auto 0;}
+  .term{margin:38px auto 6px; max-width:680px; background:var(--term-bg); border-radius:16px; box-shadow:0 24px 50px rgba(26,16,35,.28); overflow:hidden; text-align:left;}
+  .term-bar{display:flex; gap:8px; align-items:center; padding:12px 16px; border-bottom:1px solid rgba(255,255,255,.08);}
+  .dot{width:12px;height:12px;border-radius:50%;}
+  .term-bar span{color:#A78BFA; font-family:'JetBrains Mono',monospace; font-size:13px; margin-left:8px;}
+  .term-body{padding:18px 20px 22px; font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--term-ink);}
+  .term-body .row{display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px dashed rgba(255,255,255,.08);}
+  .term-body .row:last-child{border-bottom:none;}
+  .chip{font-size:11px; font-weight:700; letter-spacing:.8px; padding:4px 10px; border-radius:999px; text-transform:uppercase;}
+  .chip.f{background:rgba(124,58,237,.25); color:#C4B5FD; border:1px solid rgba(124,58,237,.6);}
+  .chip.nf{background:rgba(225,29,72,.22); color:#FDA4AF; border:1px solid rgba(225,29,72,.6);}
+  .chip.lock{background:rgba(255,255,255,.08); color:#D8D3E8; border:1px solid rgba(255,255,255,.25);}
+  section{padding:34px 0 4px;}
+  h2{font-family:'Baloo 2',cursive; font-weight:800; font-size:30px; margin-bottom:10px;}
+  section p{color:var(--muted); font-size:17px; max-width:720px;}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:18px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px;}
+  .card h3{font-family:'Baloo 2',cursive; font-size:20px; margin-bottom:6px;}
+  .card p{font-size:15.5px;}
+  .rules{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; margin-top:16px;}
+  .rules ul{margin:10px 0 0 20px; color:var(--muted); font-size:16.5px;}
+  .rules li{margin:8px 0;}
+  .rules .sign{margin-top:16px; font-weight:800; color:var(--ink);}
+  .status{margin:40px 0 8px; background:linear-gradient(92deg,rgba(225,29,72,.08),rgba(124,58,237,.10)); border:1px solid var(--line); border-radius:16px; padding:22px;}
+  .status p{color:var(--ink); font-size:16.5px;}
+  footer{margin:44px 0 0; border-top:1px solid var(--line); padding:22px 0 40px; color:var(--muted); font-size:14.5px; display:flex; flex-wrap:wrap; gap:8px 22px; justify-content:space-between;}
+  footer a{color:var(--violet); font-weight:700; text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">Spark <span class="t">Terminal</span></div>
+    <a class="back" href="index.html">← The Spark</a>
+  </header>
+
+  <div class="hero">
+    <h1>One terminal.<br><span class="grad">Every Spark model.</span></h1>
+    <p>Spark Terminal is a terminal for people who code and build. All the Spark models live in one place — and every model is labeled, plain as day.</p>
+  </div>
+
+  <div class="term" aria-label="The models in Spark Terminal and their labels">
+    <div class="term-bar">
+      <div class="dot" style="background:#E11D48"></div>
+      <div class="dot" style="background:#F59E0B"></div>
+      <div class="dot" style="background:#7C3AED"></div>
+      <span>spark-terminal — models</span>
+    </div>
+    <div class="term-body">
+      <div class="row"><span>Onyx — Host</span><span class="chip f">Filtered</span></div>
+      <div class="row"><span>Rune — Scout</span><span class="chip f">Filtered</span></div>
+      <div class="row"><span>Talon — Builder</span><span class="chip f">Filtered</span></div>
+      <div class="row"><span>Pro model</span><span><span class="chip nf">Not filtered</span> <span class="chip lock">Test required</span></span></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>What it is</h2>
+    <p>Instead of jumping between apps and chats, you open one terminal and pick your model. The Spark models you already know are in it, and the terminal runs right in your web browser — nothing to install. We're building it now.</p>
+  </section>
+
+  <section>
+    <h2>Labeled, plain as day</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Filtered models</h3>
+        <p>The everyday Spark models. They carry the standard safety rules, and they're open to Spark Terminal users as they are.</p>
+      </div>
+      <div class="card">
+        <h3>The not-filtered model</h3>
+        <p>One model without the filter, made for professional work. It is <strong>earned, not given</strong> — you pass the test first, so it's proven to be in professional hands.</p>
+      </div>
+      <div class="card">
+        <h3>The test</h3>
+        <p>Professionals prove themselves with real professional work. Pass, and the not-filtered model opens to you. It's how we know the tool stays in the right hands.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The rules</h2>
+    <p>You can use the models as they are. And if you want to change something about the terminal, you are allowed to — by circumstances, by these rules:</p>
+    <div class="rules">
+      <ul>
+        <li>You are using it to build: code, games, tools, real work.</li>
+        <li>You never use it to make malware, blackmail tools, or anything built to harm people. Professionals don't do that kind of stuff.</li>
+        <li>The not-filtered model is earned through the test — never handed out, never shared around it.</li>
+      </ul>
+      <p class="sign">Follow the rules, and you can shape it how you see fit. Break them, and your access ends.<br>— Jakob, Ferrum</p>
+    </div>
+  </section>
+
+  <div class="status">
+    <p><strong>Where it stands:</strong> Spark Terminal is in the works. The software will run in the web browser. It's part of the <a href="index.html" style="color:var(--violet);font-weight:800;">Spark project</a> and a contributor of the Spark website — its own name, under the Spark umbrella.</p>
+  </div>
+
+  <footer>
+    <span>Spark Terminal — part of the Spark project, by Ferrum.</span>
+    <span><a href="index.html">The Spark</a> · <a href="terms.html">Terms</a> · <a href="help.html">Help Center</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
