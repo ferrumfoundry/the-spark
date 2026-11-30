@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spark Terminal — the terminal</title>
+<meta name="description" content="Spark Terminal: one terminal that holds the Spark models in one place, each one labeled filtered or not filtered. For people who code and build. Part of the Spark project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF7; --ink:#1A1023; --muted:#5B5470;
+    --red:#E11D48; --violet:#7C3AED;
+    --card:#FFFFFF; --line:#E9E4F5;
+    --term-bg:#17102A; --term-ink:#EDE9FE; --term-dim:#A78BFA;
+    --ok:#15803D;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--ink); font-family:'Nunito',sans-serif; line-height:1.55;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 18px 34px;}
+  header{padding:22px 0 4px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .brand{font-family:'Baloo 2',cursive; font-weight:800; font-size:25px;}
+  .brand .t{color:var(--violet);}
+  nav.top{display:flex; gap:16px; flex-wrap:wrap;}
+  nav.top a{color:var(--violet); font-weight:800; text-decoration:none; font-size:15px;}
+  nav.top a:hover{text-decoration:underline;}
+  .sub{color:var(--muted); font-size:15.5px; margin:6px 0 18px; max-width:760px;}
+  .sub b{color:var(--ink);}
+  .grid{display:grid; grid-template-columns:250px minmax(0,1fr) 300px; gap:16px; align-items:start;}
+  @media (max-width:1020px){ .grid{grid-template-columns:1fr;} }
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px;}
+  .panel h3{font-family:'Baloo 2',cursive; font-size:18px; font-weight:800; margin-bottom:4px;}
+  .panel .hint{color:var(--muted); font-size:13.5px; margin-bottom:10px;}
+  .model{display:block; width:100%; text-align:left; background:#FBFAFF; border:1.5px solid var(--line); border-radius:12px; padding:11px 12px; margin-bottom:9px; cursor:pointer; font-family:'Nunito',sans-serif;}
+  .model:hover{border-color:var(--violet);}
+  .model.sel{border-color:var(--violet); background:#F3EFFF; box-shadow:0 0 0 3px rgba(124,58,237,.15);}
+  .model .nm{font-weight:800; font-size:16px; display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .model .rl{color:var(--muted); font-size:13px; font-weight:700;}
+  .chip{font-size:10.5px; font-weight:800; letter-spacing:.7px; padding:3px 9px; border-radius:999px; text-transform:uppercase; white-space:nowrap;}
+  .chip.f{background:rgba(124,58,237,.13); color:var(--violet); border:1px solid rgba(124,58,237,.55);}
+  .chip.nf{background:rgba(225,29,72,.10); color:var(--red); border:1px solid rgba(225,29,72,.55);}
+  .chip.lock{background:#EFEAFB; color:var(--muted); border:1px solid var(--line);}
+  .chip.open{background:rgba(21,128,61,.10); color:var(--ok); border:1px solid rgba(21,128,61,.5);}
+  .lockline{font-size:12.5px; color:var(--muted); margin-top:5px; font-weight:700;}
+  /* terminal */
+  .term{background:var(--term-bg); border-radius:16px; box-shadow:0 24px 50px rgba(26,16,35,.28); overflow:hidden;}
+  .term-bar{display:flex; gap:8px; align-items:center; padding:12px 16px; border-bottom:1px solid rgba(255,255,255,.08);}
+  .dot{width:12px; height:12px; border-radius:50%;}
+  .term-bar .ttl{color:var(--term-dim); font-family:'JetBrains Mono',monospace; font-size:13px; margin-left:8px; display:flex; align-items:center; gap:9px;}
+  .term-body{height:430px; overflow-y:auto; padding:16px 18px; font-family:'JetBrains Mono',monospace; font-size:14px; line-height:1.65; color:var(--term-ink);}
+  .ln{margin-bottom:9px; white-space:pre-wrap; word-break:break-word;}
+  .ln .who{color:var(--term-dim); font-weight:700;}
+  .ln.me .who{color:#FDA4AF;}
+  .ln.sys{color:#FBBF24;}
+  .ln.err{color:#FCA5A5;}
+  .term-input{display:flex; gap:10px; align-items:center; padding:12px 14px; border-top:1px solid rgba(255,255,255,.08);}
+  .term-input .prompt{color:var(--red); font-family:'JetBrains Mono',monospace; font-weight:700; font-size:16px;}
+  .term-input input{flex:1; background:transparent; border:none; outline:none; color:var(--term-ink); font-family:'JetBrains Mono',monospace; font-size:14.5px; padding:8px 2px;}
+  .term-input input::placeholder{color:#6D6390;}
+  .send{background:linear-gradient(92deg,var(--red),var(--violet)); color:#fff; border:none; font-family:'Baloo 2',cursive; font-weight:800; font-size:15px; padding:10px 20px; border-radius:999px; cursor:pointer;}
+  .send:disabled{opacity:.55; cursor:wait;}
+  /* access panel */
+  .gate{border-top:1px dashed var(--line); padding:12px 0 4px; margin-top:10px;}
+  .gate:first-of-type{border-top:none; margin-top:2px;}
+  .gate .gt{font-weight:800; font-size:15px; display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .gate p{color:var(--muted); font-size:13.5px; margin:5px 0 9px;}
+  .btn{display:inline-block; background:var(--violet); color:#fff; border:none; font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; padding:9px 16px; border-radius:999px; cursor:pointer; text-decoration:none;}
+  .btn.red{background:var(--red);}
+  .btn.ghost{background:#fff; color:var(--violet); border:1.5px solid var(--violet);}
+  .btn:disabled{opacity:.5; cursor:default;}
+  .gate textarea{width:100%; border:1.5px solid var(--line); border-radius:10px; padding:9px 10px; font-family:'Nunito',sans-serif; font-size:14px; resize:vertical; min-height:64px; margin-bottom:8px;}
+  .gate textarea:focus{outline:none; border-color:var(--violet);}
+  footer{margin-top:26px; color:var(--muted); font-size:13.5px; text-align:center;}
+  footer a{color:var(--violet); font-weight:800; text-decoration:none;}
+  /* modal */
+  .modal-bg{display:none; position:fixed; inset:0; background:rgba(26,16,35,.55); z-index:50; align-items:center; justify-content:center; padding:18px;}
+  .modal-bg.on{display:flex;}
+  .modal{background:#fff; border-radius:18px; max-width:560px; width:100%; max-height:86vh; overflow-y:auto; padding:26px 26px 22px;}
+  .modal h2{font-family:'Baloo 2',cursive; font-size:23px; margin-bottom:10px;}
+  .modal .body{font-size:15px; color:#37304D;}
+  .modal .body li{margin:0 0 8px 18px;}
+  .modal .row{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Spark <span class="t">Terminal</span></div>
+    <nav class="top">
+      <a href="../spark-terminal.html">About Spark Terminal</a>
+      <a href="../help.html">Help Center</a>
+      <a href="../index.html">The Spark</a>
+    </nav>
+  </header>
+  <p class="sub">One terminal for people who code and build. Every model is labeled, plain as day: <b>filtered</b>, or <b>not filtered</b>. The not-filtered model is earned — it takes an approved professional test and your agreement to the rules of service. Spark Terminal runs on a Spark plan.</p>
+
+  <div class="grid">
+    <div class="panel" id="railPanel">
+      <h3>Models</h3>
+      <p class="hint">Pick a model. The label never hides.</p>
+      <div id="rail"><p class="hint">Loading the catalog…</p></div>
+    </div>
+
+    <div class="term">
+      <div class="term-bar">
+        <div class="dot" style="background:#E11D48"></div>
+        <div class="dot" style="background:#F59E0B"></div>
+        <div class="dot" style="background:#7C3AED"></div>
+        <span class="ttl" id="termTitle">spark-terminal</span>
+      </div>
+      <div class="term-body" id="termBody"></div>
+      <div class="term-input">
+        <span class="prompt">›</span>
+        <input id="termInput" type="text" placeholder="Ask the model something about your build…" autocomplete="off">
+        <button class="send" id="sendBtn">Send</button>
+      </div>
+    </div>
+
+    <div class="panel" id="accessPanel">
+      <h3>Your Access</h3>
+      <p class="hint">The locks live here — and on the server, not just this page.</p>
+      <div id="accessBody"><p class="hint">Checking your access…</p></div>
+    </div>
+  </div>
+
+  <footer>
+    Spark Terminal is part of the Spark project, covered under The Spark website's license registration.
+    Restricted release — for people who code and build. &nbsp;·&nbsp;
+    <a href="../help.html">Help Center</a> &nbsp;·&nbsp;
+    <a href="../terms.html">The Spark Terms</a> &nbsp;·&nbsp;
+    <a href="../spark-terminal.html">About</a>
+  </footer>
+</div>
+
+<div class="modal-bg" id="rulesModal">
+  <div class="modal">
+    <h2>Spark Terminal — privacy &amp; rules of service</h2>
+    <div class="body">
+      <ul>
+        <li>This terminal is for people who code and build. Every model in it is labeled: <b>filtered</b>, or <b>not filtered</b>.</li>
+        <li>You use it to build: code, games, tools, real work.</li>
+        <li>You never use it to make malware, blackmail tools, or anything built to harm people. Professionals don't do that kind of stuff.</li>
+        <li>The not-filtered model is earned, not given: you pass the professional test first, so it is proven to be in professional hands.</li>
+        <li>Follow the rules, and you can shape it how you see fit. Break them, and your access ends.</li>
+        <li>Spark Terminal is a restricted release under Jakob's policy, part of the Spark project. Your agreements and your test application are recorded with your account and the date, so there is a clear record. Chats run through Ferrum's service and its safety systems, and models stay inside that service at all times.</li>
+      </ul>
+    </div>
+    <div class="row">
+      <button class="btn red" id="agreeTerminalBtn">I agree</button>
+      <button class="btn ghost" data-close>Not now</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="sparkModal">
+  <div class="modal">
+    <h2>Connect your Spark</h2>
+    <div class="body">
+      <p>You can bring your own AI Spark from The Spark into this terminal and work with it here. Before the connection opens, you agree that <b>The Spark's terms of service</b> apply to your Spark while it works in the terminal — the same terms you can read any time on <a href="../terms.html" target="_blank" rel="noopener">The Spark Terms page</a>.</p>
+    </div>
+    <div class="row">
+      <button class="btn red" id="agreeSparkBtn">I agree to The Spark's terms</button>
+      <button class="btn ghost" data-close>Not now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DOOR = "https://ferrum-door.onrender.com";
+const APPKEY = "4e9b96b7b543735ad8789ae44b9b2d1f7609b7a5a02c91864d1b0167e51e8c43";
+let user = localStorage.getItem("st_user_v1");
+if (!user) {
+  user = "u-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9);
+  localStorage.setItem("st_user_v1", user);
+}
+let catalog = [];
+let access = null;
+let current = "onyx";
+
+const body = document.getElementById("termBody");
+function line(text, cls, who) {
+  const d = document.createElement("div");
+  d.className = "ln" + (cls ? " " + cls : "");
+  if (who) { const s = document.createElement("span"); s.className = "who"; s.textContent = who + "  "; d.appendChild(s); }
+  d.appendChild(document.createTextNode(text));
+  body.appendChild(d);
+  body.scrollTop = body.scrollHeight;
+}
+function modelName(id) {
+  if (id === "spark") return "Your Spark";
+  const m = catalog.find(x => x.id === id);
+  return m ? m.name : id;
+}
+async function api(path, payload) {
+  const r = await fetch(DOOR + path, {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "X-Ferrum-Key": APPKEY},
+    body: JSON.stringify(payload)
+  });
+  return r.json();
+}
+function chipFor(m) {
+  if (m.filtered) return '<span class="chip f">Filtered</span>';
+  const open = access && access.test_status === "approved" && access.agreed_terminal;
+  return '<span class="chip nf">Not filtered</span>' + (open ? ' <span class="chip open">Unlocked</span>' : ' <span class="chip lock">Locked</span>');
+}
+function renderRail() {
+  const rail = document.getElementById("rail");
+  rail.innerHTML = "";
+  const items = catalog.slice();
+  if (access && access.spark_connected) items.push({id: "spark", name: "Your Spark", role: "Connected from The Spark", filtered: true});
+  items.forEach(m => {
+    const b = document.createElement("button");
+    b.className = "model" + (current === m.id ? " sel" : "");
+    let lock = "";
+    if (!m.filtered) {
+      const a = access || {};
+      const parts = [];
+      parts.push((a.test_status === "approved" ? "✓ test approved" : "✗ professional test"));
+      parts.push((a.agreed_terminal ? "✓ rules agreed" : "✗ rules agreement"));
+      lock = '<div class="lockline">' + parts.join(" &nbsp;·&nbsp; ") + "</div>";
+    }
+    b.innerHTML = '<span class="nm">' + m.name + " " + chipFor(m) + '</span><span class="rl">' + m.role + "</span>" + lock;
+    b.onclick = () => { current = m.id; renderRail(); renderTitle(); line("Model: " + modelName(m.id) + (m.filtered ? " (filtered)" : " (not filtered)"), "sys"); };
+    rail.appendChild(b);
+  });
+}
+function renderTitle() {
+  document.getElementById("termTitle").textContent = "spark-terminal — " + modelName(current).toLowerCase();
+}
+function gateChip(ok, label) { return '<span class="chip ' + (ok ? "open" : "lock") + '">' + label + "</span>"; }
+function renderAccess() {
+  const el = document.getElementById("accessBody");
+  const a = access || {};
+  let h = "";
+  h += '<div class="gate"><div class="gt">Spark plan ' + gateChip(true, "Spark family") + '</div><p>Spark Terminal runs on a Spark plan, like The Spark. Plans and billing live on The Spark website.</p></div>';
+  h += '<div class="gate"><div class="gt">Rules of service ' + gateChip(!!a.agreed_terminal, a.agreed_terminal ? "Agreed" : "Not agreed") + '</div><p>Lock two for the not-filtered model: agree to Spark Terminal\'s privacy policy and rules of service.' + (a.agreed_terminal_at ? " Agreed " + a.agreed_terminal_at.slice(0, 10) + "." : "") + '</p>' + (a.agreed_terminal ? "" : '<button class="btn" id="openRules">Read &amp; agree</button>') + "</div>";
+  const ts = a.test_status || "none";
+  h += '<div class="gate"><div class="gt">Professional test ' + gateChip(ts === "approved", ts === "approved" ? "Approved" : ts === "pending" ? "In review" : ts === "denied" ? "Denied" : "Not taken") + '</div><p>Lock one: the not-filtered model is earned. Tell us what you build — applications are reviewed personally, and your verdict (approved or denied) shows up right here.</p>';
+  if (ts === "none" || ts === "denied") {
+    h += '<textarea id="testNote" placeholder="What do you build? (games, tools, software…)"></textarea><button class="btn" id="applyTest">Apply for the test</button>';
+  } else if (ts === "pending") {
+    h += '<p><b>Application in.</b> It is waiting on review.</p>';
+  } else if (ts === "approved") {
+    h += '<p><b>Approved.</b> With the rules agreed, the not-filtered model is open to you.</p>';
+  }
+  h += "</div>";
+  h += '<div class="gate"><div class="gt">Your Spark ' + gateChip(!!a.spark_connected, a.spark_connected ? "Connected" : a.agreed_spark ? "Terms agreed" : "Not connected") + '</div><p>Bring your own AI Spark from The Spark into this terminal. It takes agreeing to The Spark\'s terms of service first.</p>';
+  if (!a.spark_connected) {
+    if (!a.agreed_spark) h += '<button class="btn" id="openSpark">Read &amp; agree</button> ';
+    else h += '<button class="btn red" id="connectSpark">Connect my Spark</button>';
+  } else {
+    h += '<p><b>Connected.</b> Your Spark is in the model list.</p>';
+  }
+  h += "</div>";
+  el.innerHTML = h;
+  const or = document.getElementById("openRules"); if (or) or.onclick = () => openModal("rulesModal");
+  const os = document.getElementById("openSpark"); if (os) os.onclick = () => openModal("sparkModal");
+  const cs = document.getElementById("connectSpark"); if (cs) cs.onclick = async () => { await doAction("connect_spark"); line("Your Spark is connected — find it in the model list.", "sys"); };
+  const at = document.getElementById("applyTest"); if (at) at.onclick = async () => {
+    const note = (document.getElementById("testNote").value || "").trim();
+    await doAction("apply_test", note);
+    line("Test application sent. Your verdict — approved or denied — will show in Your Access.", "sys");
+  };
+}
+function openModal(id) { document.getElementById(id).classList.add("on"); }
+function closeModals() { document.querySelectorAll(".modal-bg").forEach(m => m.classList.remove("on")); }
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = closeModals);
+async function doAction(action, note) {
+  try {
+    const r = await api("/terminalaccess", {user: user, action: action, note: note || ""});
+    if (r && r.access) { access = r.access; renderRail(); renderAccess(); }
+    if (r && r.ok === false && r.error) line("That didn't go through: " + r.error, "err");
+  } catch (e) { line("Couldn't reach Spark Terminal just now — give it a moment and try again.", "err"); }
+}
+document.getElementById("agreeTerminalBtn").onclick = async () => { closeModals(); await doAction("agree_terminal"); line("Rules of service agreed and recorded.", "sys"); };
+document.getElementById("agreeSparkBtn").onclick = async () => { closeModals(); await doAction("agree_spark"); line("The Spark's terms agreed. You can connect your Spark from Your Access.", "sys"); };
+
+const input = document.getElementById("termInput");
+const sendBtn = document.getElementById("sendBtn");
+async function send() {
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  line(text, "me", "you ›");
+  sendBtn.disabled = true;
+  try {
+    const r = await api("/terminalchat", {user: user, model: current, text: text});
+    if (r && r.ok && r.reply) {
+      const locked = r.brain === "locked" || r.containment;
+      line(r.reply, locked ? "sys" : "", modelName(current) + " ›");
+    } else {
+      line("The model couldn't answer just now — the service may be mid-restart. Try again in a moment.", "err");
+    }
+  } catch (e) {
+    line("Couldn't reach Spark Terminal just now — give it a moment and try again.", "err");
+  }
+  sendBtn.disabled = false;
+  input.focus();
+}
+sendBtn.onclick = send;
+input.addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+
+(async function boot() {
+  line("Spark Terminal — part of the Spark project.", "sys");
+  line("Every model is labeled: filtered, or not filtered. The not-filtered model takes an approved professional test plus the rules agreement — both in Your Access, both enforced on the server.", "sys");
+  try {
+    const r = await api("/terminalaccess", {user: user});
+    if (r && r.ok) { catalog = r.catalog || []; access = r.access || null; }
+  } catch (e) { /* catalog stays empty; chat errors will explain */ }
+  if (!catalog.length) catalog = [
+    {id: "onyx", name: "Onyx", role: "Host", filtered: true},
+    {id: "rune", name: "Rune", role: "Scout", filtered: true},
+    {id: "talon", name: "Talon", role: "Builder", filtered: true},
+    {id: "pro", name: "Pro", role: "Not filtered", filtered: false}
+  ];
+  renderRail(); renderAccess(); renderTitle();
+  line("Pick a model on the left and ask it something about your build.", "sys");
+})();
+</script>
+</body>
+</html>
