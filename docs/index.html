@@ -126,6 +126,46 @@ section{padding:84px 0}
 footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
 .foot{display:flex;gap:22px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 
+:root{--bg-warm:#F5F1EA;--surface:#FFFFFF;--tint-violet:#F1EAFB;--dim:#8A7FA3;--line-2:#D9CFEA;--red-dark:#BE123C;--violet-dark:#5B21B6;--display:"Baloo 2","Nunito",sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+.plat__h{display:flex;align-items:center;gap:14px}
+.plat__h .faces{display:flex}
+.plat__h .faces .face{width:46px;height:46px}
+.plat__h .faces .face + .face{margin-left:-13px}
+.plat__h h3{font-size:22px}
+.plat__h small{color:var(--dim);font-size:14px;font-weight:700}
+.price-note{margin-top:24px;color:var(--muted);font-size:15.5px;font-weight:600;max-width:80ch}
+.price-note b{color:var(--ink)}
+/* ===== Limited-time offer (pricing) ===== */
+.offer{max-width:640px;margin:26px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:26px 26px 28px}
+.offer-count{display:flex;justify-content:center;gap:6px;background:var(--bg-warm);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 auto 20px;width:fit-content}
+.offer-cell{display:flex;flex-direction:column;align-items:center;min-width:52px}
+.offer-cell b{font-family:var(--display);font-size:26px;font-weight:800;line-height:1;color:var(--ink)}
+.offer-cell small{font-size:9px;font-weight:800;letter-spacing:1.4px;color:var(--dim);margin-top:3px}
+.offer-cell+.offer-cell{border-left:1px solid var(--line-2);padding-left:6px}
+.offer-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:var(--bg-warm);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:22px}
+.offer-tab{border:0;background:transparent;border-radius:999px;padding:10px 6px;font-family:var(--display);font-weight:700;font-size:15px;color:var(--muted);cursor:pointer;transition:background .25s var(--ease),color .25s}
+.offer-tab.is-on{background:var(--ink);color:#fff}
+.offer-panel .plat__h{margin-bottom:14px}
+.offer-benefits{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:10px}
+.offer-benefits li{display:flex;gap:10px;align-items:flex-start;font-weight:700;color:var(--ink-2)}
+.offer-benefits li svg{width:20px;height:20px;flex:none;color:var(--violet);margin-top:3px}
+.offer-box{border:2px solid var(--violet);background:var(--tint-violet);border-radius:18px;padding:16px 18px}
+.offer-price{font-family:var(--display);font-size:40px;font-weight:800;line-height:1;color:var(--ink);margin:0}
+.offer-per{margin:6px 0 2px;font-weight:700;color:var(--muted)}
+.offer-then{margin:0;font-weight:800;color:var(--red-dark)}
+.offer-renew{text-align:center;color:var(--muted);font-weight:700;margin:14px 0 16px}
+.offer-claim{display:block;text-align:center;background:var(--ink);color:#fff;font-family:var(--display);font-weight:700;font-size:19px;text-decoration:none;border-radius:999px;padding:15px 20px;transition:transform .25s var(--ease),background .25s}
+.offer-claim:hover{background:var(--violet-dark);transform:translateY(-1px)}
+@media(max-width:560px){.offer{padding:20px 16px 22px}.offer-cell{min-width:44px}.offer-cell b{font-size:22px}.offer-tab{font-size:13px}}
+/* offer brand row (Jakob 2026-11-28: logo on the offer, like X) */
+.offer-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;font-size:23px;margin:0 0 16px}
+.offer-brands{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin:0 0 18px}
+.offer-brands__item{display:flex;flex-direction:column;align-items:center;gap:6px}
+.offer-brands__item img{border-radius:11px;display:block}
+.offer-brands__item span{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;font-size:16.5px}
+.offer-bundle{display:flex;align-items:center;justify-content:center;gap:12px;max-width:520px;margin:0 auto 18px;text-align:left}
+.offer-bundle img{border-radius:50%;display:block;flex:none}
+.offer-bundle p{margin:0;font-size:15.5px;line-height:1.45}
 /* ===== ANIMATIONS (Grok Bot-style motion, Spark skin) ===== */
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,30px) scale(1.12)}}
@@ -293,20 +333,79 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
   <div class="contain rv"><img class="face" src="assets/onyx.svg" alt="" width="52" height="52"><div><h3>Contained, always — and a judge checks first.</h3><p>Every action is screened by the safety judge before it runs, and the Sparks run inside Ferrum's service and never leave it. That's the rule they were built under.</p></div></div>
 </div></section>
 
-<!-- PRICING -->
-<section style="padding-top:0" id="pricing"><div class="wrap">
-  <div class="price-strip rv"><div style="display:flex;gap:26px;justify-content:center;align-items:center;margin-bottom:18px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px;font-weight:800"><img src="assets/ferrum-shield.svg" alt="" width="38" height="38">Ferrum</span><span style="display:flex;align-items:center;gap:8px;font-weight:800"><img class="face" src="assets/onyx.svg" alt="" width="38" height="38">The Spark</span><span style="display:flex;align-items:center;gap:8px;font-weight:800"><img src="assets/nova-studios.svg" alt="" width="38" height="38">Nova Studios</span></div>
-    <span class="kicker">Pricing · Black Friday sale</span>
-    <h2>Included with the team plan — on sale until after Christmas.</h2>
-    <p class="lead">Nova Studios is included in the same subscription. Nobody is charged until launch.</p>
-    <div class="prices">
-      <div class="pill"><b>$45</b> / month during the sale<small>Three Sparks · then $60</small></div>
-      <div class="pill"><b>$15</b> / month during the sale<small>One Spark in Ironworks · then $20</small></div>
-      <div class="pill"><b>$100</b> / seat during the sale<small>Spark Seats for business · then $200</small></div>
+<!-- PRICING (original offer section, restored 2026-11-30 at Jakob's direction) -->
+<section id="pricing" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Pricing · Black Friday sale</span>
+      <h2 id="price-h">Limited time offer.</h2>
+      <p class="lead">Ferrum's first Black Friday sale is on — sale prices hold until after Christmas. Every plan comes with the same judge, the same approval cards, and the same record.</p>
     </div>
-    <a class="btn btn--primary" href="discuss.html">Claim at launch — December 22</a>
+    <div class="offer rv">
+      <div class="offer-brands"><div class="offer-brands__item"><img src="assets/ferrum-shield.svg" alt="" width="42" height="42"><span>Ferrum</span></div><div class="offer-brands__item"><img class="face face--tile" src="assets/onyx.svg" alt="" width="42" height="42"><span>The Spark</span></div><div class="offer-brands__item"><img src="assets/nova-studios.svg" alt="" width="42" height="42"><span>Nova Studios</span></div></div>
+      <div class="offer-bundle"><img src="assets/nova-studios.svg" alt="" width="38" height="38"><p><b>Nova Studios included.</b> One subscription gets the whole thing — when you pay for a subscription, Nova Studios comes with it.</p></div>
+      <div class="offer-count" role="timer" aria-label="Time left in the sale">
+        <div class="offer-cell"><b id="cd-d">--</b><small>DAYS</small></div>
+        <div class="offer-cell"><b id="cd-h">--</b><small>HR</small></div>
+        <div class="offer-cell"><b id="cd-m">--</b><small>MIN</small></div>
+        <div class="offer-cell"><b id="cd-s">--</b><small>SEC</small></div>
+      </div>
+      <div class="offer-tabs" role="tablist" aria-label="Plans">
+        <button class="offer-tab is-on" role="tab" aria-selected="true" data-panel="panel-team">Three Sparks</button>
+        <button class="offer-tab" role="tab" aria-selected="false" data-panel="panel-one">One Spark</button>
+        <button class="offer-tab" role="tab" aria-selected="false" data-panel="panel-seats">Spark Seats</button>
+      </div>
+      <div class="offer-panel" id="panel-team" role="tabpanel" aria-label="Three Sparks">
+        <div class="plat__h"><span class="faces"><img class="face" src="assets/onyx.svg" alt="" width="46" height="46"><img class="face" src="assets/rune.svg" alt="" width="46" height="46"><img class="face" src="assets/talon.svg" alt="" width="46" height="46"></span><div><h3>Three Sparks</h3><small>In The Spark app</small></div></div>
+        <ul class="offer-benefits">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Onyx, Rune and Talon — host, scout and builder</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Their own computer, hands and phone line</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Lessons, the safety judge and approval cards included</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Nova Studios included — one subscription, the whole thing</li>
+        </ul>
+        <div class="offer-box">
+          <p class="offer-price">$45</p>
+          <p class="offer-per">per month during the sale</p>
+          <p class="offer-then">Then $60 monthly</p>
+        </div>
+        <p class="offer-renew">Renews at $60 a month after the offer ends, cancel anytime.</p>
+        <a class="offer-claim" href="discuss.html">Claim at launch — December 22</a>
+      </div>
+      <div class="offer-panel" id="panel-one" hidden role="tabpanel" aria-label="One Spark">
+        <div class="plat__h"><span class="faces"><img class="face" src="assets/onyx.svg" alt="" width="46" height="46"></span><div><h3>One Spark</h3><small>Inside the Ironworks app</small></div></div>
+        <ul class="offer-benefits">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>One Spark, working inside Ironworks</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>The same hands, memory and lessons</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>The same judge and approval cards</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Nova Studios included — one subscription, the whole thing</li>
+        </ul>
+        <div class="offer-box">
+          <p class="offer-price">$15</p>
+          <p class="offer-per">per month during the sale</p>
+          <p class="offer-then">Then $20 monthly</p>
+        </div>
+        <p class="offer-renew">Renews at $20 a month after the offer ends, cancel anytime.</p>
+        <a class="offer-claim" href="discuss.html">Claim at launch — December 22</a>
+      </div>
+      <div class="offer-panel" id="panel-seats" hidden role="tabpanel" aria-label="Spark Seats">
+        <div class="plat__h"><span class="faces"><img class="face" src="assets/onyx.svg" alt="" width="46" height="46"><img class="face" src="assets/rune.svg" alt="" width="46" height="46"><img class="face" src="assets/talon.svg" alt="" width="46" height="46"></span><div><h3>Spark Seats</h3><small>For businesses</small></div></div>
+        <ul class="offer-benefits">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>One seat for each person at your business</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Every seat gets the same judge and approval cards</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Its own subscription — separate from the other plans, and you can add seats as your team grows</li>
+        </ul>
+        <div class="offer-box">
+          <p class="offer-price">$100</p>
+          <p class="offer-per">per seat, per month during the sale</p>
+          <p class="offer-then">Then $200 monthly</p>
+        </div>
+        <p class="offer-renew">Renews at $200 a month after the offer ends, cancel anytime.</p>
+        <a class="offer-claim" href="discuss.html">Claim at launch — December 22</a>
+      </div>
+    </div>
+    <p class="price-note rv"><b>Subscriptions aren't open yet</b> — nobody is charged until they are. The Spark launches December 22, 2026, and pricing opens with it — at the sale prices above, which stay until after Christmas. Read the <a href="pricing-policy.html">pricing &amp; seats policy</a>.</p>
   </div>
-</div></section>
+</section>
 
 <!-- CLOSING -->
 <section style="padding-top:0" id="get"><div class="wrap">
@@ -338,6 +437,29 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
     });
   }, {threshold: 0.12});
   els.forEach(function(e){ io.observe(e); }); setTimeout(function(){ els.forEach(function(e){ e.classList.add('in'); }); }, 4000);
+})();
+</script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.offer-tab'));
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(o){o.classList.toggle('is-on',o===t);o.setAttribute('aria-selected',o===t?'true':'false');});
+    [].forEach.call(document.querySelectorAll('.offer-panel'),function(pn){pn.hidden = pn.id !== t.dataset.panel;});
+  });});
+  var cd=['cd-d','cd-h','cd-m','cd-s'].map(function(id){return document.getElementById(id);});
+  if(cd[0]){
+    var end=Date.parse('2026-12-26T00:00:00-05:00');
+    var pad=function(n){return String(n).padStart(2,'0');};
+    var tick=function(){
+      var ms=Math.max(0,end-Date.now());
+      var d=Math.floor(ms/864e5); ms-=d*864e5;
+      var h=Math.floor(ms/36e5); ms-=h*36e5;
+      var m=Math.floor(ms/6e4); var sec=Math.floor((ms-m*6e4)/1e3);
+      cd[0].textContent=pad(d); cd[1].textContent=pad(h); cd[2].textContent=pad(m); cd[3].textContent=pad(sec);
+    };
+    tick(); setInterval(tick,1000);
+  }
 })();
 </script>
 </body>
