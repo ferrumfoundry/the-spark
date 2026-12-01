@@ -117,6 +117,7 @@
   var status = document.getElementById("chatstatus");
   var history = [];
   var probeTimer = null;
+  var MAINTENANCE = true; /* Forced maintenance mode (Jakob, 2026-12-01): banner always on, chat paused. Set to false to return to automatic detection. */
   function add(text, who){
     var d = document.createElement("div");
     d.className = "msg " + (who === "user" ? "msg--user" : "msg--agent");
@@ -151,6 +152,7 @@
   }
   form.addEventListener("submit", function(e){
     e.preventDefault();
+    if (MAINTENANCE) return;
     var text = input.value.trim();
     if (!text) return;
     add(text, "user");
@@ -177,7 +179,15 @@
       })
       .finally(function(){ send.disabled = false; input.focus(); });
   });
-  probe();
+  if (MAINTENANCE){
+    banner.style.display = "block";
+    status.textContent = "Down for maintenance — tickets still open below";
+    input.disabled = true;
+    send.disabled = true;
+    input.placeholder = "Chat is paused during maintenance — please open a ticket below";
+  } else {
+    probe();
+  }
   document.getElementById("ticketbtn").addEventListener("click", function(){
     var code = "HC-" + Date.now().toString(36).toUpperCase();
     document.getElementById("ticketcode").textContent = code;
