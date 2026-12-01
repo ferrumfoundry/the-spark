@@ -3,360 +3,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Spark — Your team of three, at work. | Ferrum</title>
-<meta name="description" content="The Spark is three AI assistants — Onyx, Rune and Talon — who live in an app and work on their own real computer. They write files, open apps, remember lessons, and ask before anything that matters. Launching December 22, 2026, by Ferrum.">
+<title>The Spark — Work with Sparks like teammates. | Ferrum</title>
 <link rel="icon" href="assets/onyx.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<style>
+:root{
+  --bg:#FAFAF7; --ink:#1A1023; --muted:#5B5266; --card:#FFFFFF;
+  --red:#E11D48; --violet:#7C3AED; --purple:#A855F7; --amber:#F59E0B;
+  --line:#E9E2F2; --tint-v:#F1EAFB; --tint-r:#FDECEF; --tint-a:#FEF3D8;
+  --radius:22px; --shadow:0 18px 40px rgba(26,16,35,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3,.brand{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.08}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.kicker{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);background:var(--tint-v);padding:6px 12px;border-radius:999px}
+.sec-head{max-width:720px;margin:0 auto 38px;text-align:center}
+.sec-head h2{font-size:clamp(30px,4.4vw,44px);margin:14px 0 10px}
+.lead{color:var(--muted);font-size:19px}
+section{padding:84px 0}
+.btn{display:inline-block;font-family:"Baloo 2";font-weight:700;font-size:17px;padding:13px 24px;border-radius:999px;text-decoration:none}
+.btn--primary{background:linear-gradient(120deg,var(--red),var(--violet));color:#fff;box-shadow:0 10px 24px rgba(225,29,72,.25)}
+.btn--ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.face{border-radius:28%}
+/* nav */
+.nav{position:sticky;top:0;background:rgba(250,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav__in{display:flex;align-items:center;gap:26px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:var(--ink);text-decoration:none}
+.nav__links{display:flex;gap:20px;list-style:none;margin-left:auto}
+.nav__links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:15px}
+.nav .btn{margin-left:6px;padding:9px 18px;font-size:15px}
+.mocktag{background:var(--amber);color:#3a2a00;font-weight:800;font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+/* hero */
+.hero{padding:70px 0 60px;text-align:center;position:relative;overflow:hidden}
+.hero__wash i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35}
+.wash--red{width:420px;height:420px;background:#FDA4AF;top:-140px;left:-120px}
+.wash--violet{width:460px;height:460px;background:#C4B5FD;top:-160px;right:-130px}
+.wash--amber{width:300px;height:300px;background:#FCD34D;bottom:-160px;left:38%}
+.hero__in{position:relative}
+.trio{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin-bottom:26px}
+.trio figure{text-align:center}
+.trio figcaption{font-weight:800;font-size:14px;color:var(--muted);margin-top:8px}
+.trio .side img{width:110px;height:110px}
+.trio .lead-face img{width:160px;height:160px}
+.hero h1{font-size:clamp(42px,7vw,72px);max-width:820px;margin:0 auto 16px}
+.grad{background:linear-gradient(100deg,var(--red),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{max-width:640px;margin:0 auto 26px}
+.hero__cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero__meta{margin-top:18px;color:var(--muted);font-weight:700;font-size:14px}
+/* feature cards */
+.band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.band .fcard{background:var(--bg)}
+.fcard h3{font-size:21px}
+.fcard p{color:var(--muted);font-size:15.5px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14px;margin-top:auto}
+.band .mini{background:#fff}
+.mini .who{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--muted);margin-bottom:6px}
+.mini .who img{width:24px;height:24px}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--tint-v);color:var(--violet)}
+.chip.red{background:var(--tint-r);color:var(--red)}
+.chip.amber{background:var(--tint-a);color:#92600a}
+.mini .bar{height:9px;border-radius:99px;background:var(--tint-v);overflow:hidden;margin:8px 0}
+.mini .bar i{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--red),var(--violet))}
+.mini .rowline{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding:7px 0;font-size:13.5px}
+.mini .rowline:first-of-type{border-top:none}
+.ok{color:#15803d;font-weight:800}
+.btnrow{display:flex;gap:8px;margin-top:10px}
+.btnrow span{font-weight:800;font-size:13.5px;padding:7px 14px;border-radius:999px}
+.btnrow .do{background:var(--ink);color:#fff}
+.btnrow .dont{border:2px solid var(--line)}
+/* before / after */
+.ba{display:grid;gap:18px}
+.bacard{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.bacard .tag{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.bacard h3{font-size:24px;margin:8px 0 6px}
+.bacard>p{color:var(--muted);max-width:760px}
+.ba__cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.ba__col{border-radius:16px;padding:16px 18px}
+.ba__col.before{background:#fff;border:1px dashed #D8CFE8}
+.ba__col.after{background:var(--tint-v);border:1px solid #DCCFFA}
+.ba__col b{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.ba__col.before b{color:var(--muted)}
+.ba__col.after b{color:var(--violet)}
+.ba__col p{font-size:16px}
+.ba__col.after p{font-weight:800;font-size:19px}
+/* jobs */
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.jcard{border-radius:var(--radius);padding:26px;color:#fff;position:relative;overflow:hidden}
+.jcard.onyx{background:linear-gradient(150deg,#7C3AED,#4C1D95)}
+.jcard.rune{background:linear-gradient(150deg,#A855F7,#7C3AED)}
+.jcard.talon{background:linear-gradient(150deg,#E11D48,#9F1239)}
+.jcard img{width:76px;height:76px;background:rgba(255,255,255,.16);padding:6px}
+.jcard .role{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.jcard h3{font-size:27px;margin:10px 0 8px}
+.jcard p{opacity:.94;font-size:15.5px}
+.jobs-note{text-align:center;color:var(--muted);margin-top:20px;font-weight:700}
+/* security */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.scard h3{font-size:20px;margin-bottom:8px}
+.scard p{color:var(--muted);font-size:15.5px}
+.contain{margin-top:18px;background:var(--ink);color:#FAFAF7;border-radius:var(--radius);padding:24px 26px;display:flex;gap:16px;align-items:center}
+.contain h3{font-size:21px}
+.contain p{color:#CFC6DE;font-size:15.5px}
+/* pricing strip */
+.price-strip{background:linear-gradient(120deg,var(--tint-r),var(--tint-v));border:1px solid var(--line);border-radius:26px;padding:34px;text-align:center}
+.price-strip h2{font-size:clamp(28px,4vw,38px);margin-bottom:8px}
+.price-strip .prices{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.pill{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 22px;font-weight:800}
+.pill b{font-family:"Baloo 2";font-size:24px}
+.pill small{display:block;color:var(--muted);font-weight:700}
+/* closing */
+.closing{background:var(--ink);color:#FAFAF7;border-radius:26px;padding:44px 34px;text-align:center}
+.closing h2{font-size:clamp(30px,4.4vw,42px);margin-bottom:10px}
+.closing p{color:#CFC6DE;max-width:560px;margin:0 auto 22px}
+footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
+.foot{display:flex;gap:22px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+/* ===== ANIMATIONS (Grok Bot-style motion, Spark skin) ===== */
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,30px) scale(1.12)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,40px) scale(1.08)}}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
+@keyframes prog{0%{width:12%}55%{width:82%}100%{width:12%}}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@keyframes waveBar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes shine{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(240%) skewX(-18deg)}}
+@keyframes popIn{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes ringPulse{0%{box-shadow:0 0 0 0 rgba(225,29,72,.35)}100%{box-shadow:0 0 0 16px rgba(225,29,72,0)}}
+.hero__wash .wash--red{animation:drift1 11s ease-in-out infinite}
+.hero__wash .wash--violet{animation:drift2 13s ease-in-out infinite}
+.hero__wash .wash--amber{animation:drift1 9s ease-in-out infinite reverse}
+.trio .lead-face img{animation:floaty 4.2s ease-in-out infinite}
+.trio .side img{animation:floaty 5s ease-in-out infinite}
+.trio figure:nth-child(1) img{animation-delay:-1.6s}
+.trio figure:nth-child(3) img{animation-delay:-3.1s}
+.grad{background-size:200% 200%;animation:gradShift 6s ease infinite}
+.hero__in>*{animation:popIn .8s cubic-bezier(.2,.8,.25,1) both}
+.hero__in>*:nth-child(2){animation-delay:.12s}.hero__in>*:nth-child(3){animation-delay:.22s}
+.hero__in>*:nth-child(4){animation-delay:.32s}.hero__in>*:nth-child(5){animation-delay:.42s}
+.btn{transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn--primary:hover{animation:ringPulse .7s ease-out}
+.fcard,.scard,.bacard{transition:transform .25s ease,box-shadow .25s ease}
+.fcard:hover,.scard:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(26,16,35,.13)}
+.bacard:hover{transform:translateY(-3px)}
+.mini .bar i{animation:prog 5.5s ease-in-out infinite}
+.chip.red{animation:none}
+.workdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:5px;animation:pulseDot 1.1s ease-in-out infinite}
+.dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--violet);margin-right:3px;animation:blink 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+.wave{display:flex;gap:3px;align-items:center;height:26px;margin:6px 0}
+.wave i{flex:1;height:100%;border-radius:99px;background:linear-gradient(180deg,var(--red),var(--violet));transform-origin:center;animation:waveBar 1.15s ease-in-out infinite}
+.wave i:nth-child(3n){animation-delay:.18s}.wave i:nth-child(4n){animation-delay:.36s}.wave i:nth-child(5n){animation-delay:.5s}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;padding:13px 0}
+.marquee__track{display:flex;gap:0;width:max-content;animation:marquee 26s linear infinite}
+.marquee span{font-family:"Baloo 2";font-weight:700;font-size:16px;color:var(--muted);padding:0 18px;white-space:nowrap}
+.marquee b{color:var(--red)}
+.jcard{transition:transform .25s ease}
+.jcard:hover{transform:translateY(-6px) scale(1.015)}
+.jcard::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-130%) skewX(-18deg)}
+.jcard:hover::after{animation:shine .9s ease}
+.jcard img{animation:floaty 5.5s ease-in-out infinite}
+.jcard.rune img{animation-delay:-1.8s}.jcard.talon img{animation-delay:-3.4s}
+.pill{transition:transform .2s ease}.pill:hover{transform:translateY(-3px) scale(1.03)}
+/* scroll reveal — only when JS is on, so nothing can get stuck hidden */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv-d1{transition-delay:.08s}.js .rv-d2{transition-delay:.16s}.js .rv-d3{transition-delay:.24s}
+.js .rv-d4{transition-delay:.32s}.js .rv-d5{transition-delay:.4s}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01s !important;animation-iteration-count:1 !important;transition-duration:.01s !important}}
+
+@media(max-width:900px){.grid,.jobs,.sgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){
+  .grid,.jobs,.sgrid,.ba__cols{grid-template-columns:1fr}
+  .nav__links{display:none}
+  .trio .side img{width:78px;height:78px}.trio .lead-face img{width:112px;height:112px}
+  section{padding:58px 0}
+}
+</style>
 </head>
 <body>
-<a class="skip" href="#team">Skip to content</a>
+<script>document.documentElement.classList.add('js'); if(new URLSearchParams(location.search).has('reveal')){var st=document.createElement('style');st.textContent='.rv{opacity:1!important;transform:none!important}';document.head.appendChild(st);}</script>
 
-<header class="nav" id="nav">
-  <div class="wrap nav__in">
-    <a class="brand" href="#top" aria-label="The Spark — back to top"><img class="face face--tile" src="assets/onyx.svg" alt="" width="34" height="34">The Spark</a>
-    <button class="nav__menu" id="menu" aria-expanded="false" aria-label="Open menu" aria-controls="navlinks"><span></span><span></span><span></span></button>
-    <ul class="nav__links" id="navlinks">
-      <li><a href="#team">Team</a></li>
-      <li><a href="#app">Watch them work</a></li>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#safety">Safety</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="changes.html">What's changing</a></li>
-      <li><a href="discuss.html">Discussion</a></li>
-    </ul>
-    <a class="btn btn--primary btn--sm" href="#get">Launching Dec 22</a>
-  </div>
-</header>
+<header class="nav"><div class="wrap nav__in">
+  <a class="brand" href="#top"><img class="face" src="assets/onyx.svg" alt="" width="34" height="34">The Spark</a>
+  <ul class="nav__links">
+    <li><a href="#teammate">Teammates</a></li><li><a href="#work">Hand off work</a></li>
+    <li><a href="#jobs">Jobs</a></li><li><a href="#security">Security</a></li><li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <a class="btn btn--primary" href="#get">Launching Dec 22</a>
+</div></header>
 
 <main>
-<!-- ===== HERO ===== -->
-<section class="hero" id="top" aria-labelledby="hero-h">
-  <div class="hero__wash" aria-hidden="true"><i class="wash--red"></i><i class="wash--violet"></i><i class="wash--amber"></i></div>
+<!-- HERO -->
+<section class="hero" id="top"><div class="hero__wash" aria-hidden="true"><i class="wash--red"></i><i class="wash--violet"></i><i class="wash--amber"></i></div>
   <div class="wrap hero__in">
     <div class="trio" aria-hidden="true">
-      <figure class="trio__face trio__face--side">
-        <img src="assets/rune.svg" alt="" width="150" height="150">
-        <figcaption>Rune · Scout</figcaption>
-      </figure>
-      <figure class="trio__face trio__face--lead">
-        <img src="assets/onyx.svg" alt="" width="210" height="210">
-        <figcaption>Onyx · Host</figcaption>
-      </figure>
-      <figure class="trio__face trio__face--side">
-        <img src="assets/talon.svg" alt="" width="150" height="150">
-        <figcaption>Talon · Builder</figcaption>
-      </figure>
+      <figure class="side"><img class="face" src="assets/rune.svg" alt=""><figcaption>Rune · Scout</figcaption></figure>
+      <figure class="lead-face"><img class="face" src="assets/onyx.svg" alt=""><figcaption>Onyx · Host</figcaption></figure>
+      <figure class="side"><img class="face" src="assets/talon.svg" alt=""><figcaption>Talon · Builder</figcaption></figure>
     </div>
-    <h1 id="hero-h">Your team of three, <span class="grad">at work.</span></h1>
-    <p class="lead">Onyx, Rune and Talon are three AI teammates who live in the app and work on their own real computer — writing files, opening apps, remembering the lessons from every job, and asking you before anything that matters.</p>
-    <div class="hero__cta">
-      <a class="btn btn--primary" href="#team">Meet the three</a>
-      <a class="btn btn--ghost" href="#pricing">See pricing</a>
-    </div>
+    <h1>Work with Sparks <span class="grad">like teammates.</span></h1>
+    <p class="lead">Sparks work right in the app, like any teammate. Ask them questions, hand them work, or call them on the phone. They take projects from start to end, learn how you work, and check in when your approval is needed.</p>
+    <div class="hero__cta"><a class="btn btn--primary" href="#jobs">Meet the three</a><a class="btn btn--ghost" href="#pricing">See pricing</a></div>
     <p class="hero__meta">Launching December 22, 2026 · Three teammates · One real computer</p>
   </div>
 </section>
 
-<!-- ===== MEET THE THREE ===== -->
-<section id="team" aria-labelledby="team-h">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">Meet the three</span>
-      <h2 id="team-h">Three teammates, three jobs.</h2>
-      <p class="lead">Every Spark has a name, a job, and its own memory of the work. Onyx runs the room — Rune and Talon each do the work they're best at.</p>
-    </div>
-    <div class="team">
-      <article class="tcard reveal" style="--i:0;--tint:#F1EAFB;--accent:#7C3AED">
-        <img class="face bob" src="assets/onyx.svg" alt="Onyx's face" width="104" height="104">
-        <span class="role">Host · Runs the room</span>
-        <h3>Onyx</h3>
-        <p>Takes your brief, plans the job, and brings back the result — with the record to prove it. The first face you talk to, in chat or on his phone line.</p>
-        <ul>
-          <li>Takes the brief and reports back with the record</li>
-          <li>The judge stopped his delete test cold — approval card first, nothing deleted</li>
-          <li>Recalled lessons from earlier jobs in live replies</li>
-        </ul>
-      </article>
-      <article class="tcard reveal" style="--i:1;--tint:#F7EDFD;--accent:#A855F7">
-        <img class="face bob" src="assets/rune.svg" alt="Rune's face" width="104" height="104" style="animation-delay:-1.4s">
-        <span class="role">Scout</span>
-        <h3>Rune</h3>
-        <p>Goes looking. Reads, searches and gathers, then reports back with what she found — so nobody builds on a guess.</p>
-        <ul>
-          <li>Reads, searches and gathers on request</li>
-          <li>Her findings land in the team's shared record</li>
-          <li>Lessons from her jobs stick for next time</li>
-        </ul>
-      </article>
-      <article class="tcard reveal" style="--i:2;--tint:#FDECEF;--accent:#E11D48">
-        <img class="face bob" src="assets/talon.svg" alt="Talon's face" width="104" height="104" style="animation-delay:-2.8s">
-        <span class="role">Builder</span>
-        <h3>Talon</h3>
-        <p>Makes the thing. Files, notes, setups and first drafts — built on the computer, not just described in chat.</p>
-        <ul>
-          <li>Wrote real files on the real desktop in live tests</li>
-          <li>Opens apps and works the mouse, step by step</li>
-          <li>Every build step lands in the action record</li>
-        </ul>
-      </article>
-    </div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee__track">
+<span>Morning brief <b>•</b></span><span>Research gathered <b>•</b></span><span>Files written <b>•</b></span><span>Phone answered <b>•</b></span><span>Approvals first <b>•</b></span><span>Lessons saved <b>•</b></span><span>Record kept <b>•</b></span>
+<span>Morning brief <b>•</b></span><span>Research gathered <b>•</b></span><span>Files written <b>•</b></span><span>Phone answered <b>•</b></span><span>Approvals first <b>•</b></span><span>Lessons saved <b>•</b></span><span>Record kept <b>•</b></span>
+</div></div>
+
+<!-- WHAT A SPARK CAN DO -->
+<section class="band" id="teammate"><div class="wrap">
+  <div class="sec-head rv"><span class="kicker">What a Spark can do</span>
+    <h2>Everything you'd want in a teammate.</h2>
+    <p class="lead">Give each Spark its own job. They work in parallel, hand off to each other, and keep going — on their own real computer.</p></div>
+  <div class="grid">
+    <article class="fcard rv"><h3>Sparks take initiative</h3><p>Your team notices what's coming up and suggests what it can take on — starting with the morning brief.</p>
+      <div class="mini"><div class="who"><img class="face" src="assets/onyx.svg" alt="">Onyx · 8:02 AM</div>Morning! Here's your plate for today — three things waiting, one approval ready. Want me to start with the first one?</div></article>
+    <article class="fcard rv"><h3>Every team has its own computer</h3><p>Brief a Spark once, and it uses the apps and files on its own real computer — you watch it work, live, right in the app.</p>
+      <div class="mini"><div class="who">Computer <span class="chip">You're in control</span><span class="chip red"><span class="workdot"></span>Working</span></div><div class="bar"><i></i></div><div class="rowline"><span>Wrote quotes.txt</span><span class="ok">Done</span></div><div class="rowline"><span>Gathered three quotes</span><span class="ok">Done</span></div></div></article>
+    <article class="fcard rv"><h3>Show a Spark how it's done</h3><p>A job done once becomes a lesson. The team remembers the steps and does them on its own after that.</p>
+      <div class="mini"><div class="chiprow"><span class="chip">1 · Gather</span><span class="chip">2 · Write the file</span><span class="chip">3 · Report back</span></div><p style="margin-top:8px">Saved as a lesson — recalled on the next job.</p></div></article>
+    <article class="fcard rv"><h3>Call a Spark</h3><p>Onyx has his own phone line and answers calls. Talk to the host like a person — the memory and the record come with him.</p>
+      <div class="mini"><div class="who"><img class="face" src="assets/onyx.svg" alt="">Call · Onyx's line · 2:48</div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>“Quotes are saved as quotes.txt on the computer. Nothing was sent anywhere — that waits on your card.”</div></article>
+    <article class="fcard rv"><h3>Sparks work with each other</h3><p>Onyx takes the brief, Rune goes looking, Talon makes the thing — and you see every step in the record.</p>
+      <div class="mini"><div class="rowline"><span>Onyx · Brief received</span><span class="ok">9:02</span></div><div class="rowline"><span>Rune · Gathered the quotes</span><span class="ok">9:09</span></div><div class="rowline"><span>Talon · Wrote the file</span><span class="ok">9:14</span></div></div></article>
+    <article class="fcard rv"><h3>Sparks get smarter over time</h3><p>The team keeps context from every job, learns how you work, and suggests ways to do it better.</p>
+      <div class="mini"><div class="who"><img class="face" src="assets/onyx.svg" alt="">Onyx · Thinking <span class="dots"><i></i><i></i><i></i></span></div>Saved to memory<div class="chiprow" style="margin-top:8px"><span class="chip amber">Suggestion from Onyx</span></div><p style="margin-top:6px">Confirm the file name before writing?</p><div class="btnrow"><span class="do">Update</span><span class="dont">Not now</span></div></div></article>
   </div>
-</section>
+</div></section>
 
-<!-- ===== WATCH THEM WORK ===== -->
-<section id="app" class="band" aria-labelledby="app-h">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">Watch them work</span>
-      <h2 id="app-h">The real thing, phone first.</h2>
-      <p class="lead">This is the actual Spark interface — the team rail, the chat, and the live computer panel. Real screenshots of the current build, not mockups.</p>
-    </div>
-    <div class="devices reveal">
-      <figure class="frame">
-        <img src="assets/img/app-wide.webp" width="1500" height="950" loading="lazy" decoding="async" alt="The Spark app: the team rail on the left, Onyx's chat in the middle, and the live computer panel on the right showing Onyx working on the computer">
-      </figure>
-      <figure class="phone">
-        <img src="assets/img/app-phone.webp" width="534" height="950" loading="lazy" decoding="async" alt="The Spark on a phone: the team list — Onyx the host, Talon the builder, Rune the scout">
-      </figure>
-    </div>
-    <div class="flist">
-      <div class="reveal" style="--i:0"><h3>Chat that shows the work</h3><p>Every step, as it happens — then folded into a record you can reopen.</p></div>
-      <div class="reveal" style="--i:1"><h3>The computer, live</h3><p>Watch the desktop the team is using — or take control yourself.</p></div>
-      <div class="reveal" style="--i:2"><h3>Approvals before actions</h3><p>Sends, posts, deletes and spending wait on a card until you say yes.</p></div>
-      <div class="reveal" style="--i:3"><h3>Tasks and routines</h3><p>Standing jobs on a schedule — like the weekday 9:00 AM morning brief.</p></div>
-    </div>
-
-    <div class="reach">
-      <div class="msg reveal" style="--i:0">
-        <div class="msg__h"><img class="face" src="assets/onyx.svg" alt="" width="28" height="28">Chat · 9:02 AM</div>
-        <span class="you">Onyx — get me three quotes for the print job, and save them where I can find them.</span>
-        <span class="bot">On it. I'll get the quotes gathered and the file written, and bring back the record when it's done.</span>
-      </div>
-      <div class="msg reveal" style="--i:1">
-        <div class="msg__h"><img class="face" src="assets/onyx.svg" alt="" width="28" height="28">Call · Onyx's line · 2:48</div>
-        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p>“Quotes are saved as quotes.txt on the computer. Nothing was sent anywhere — that waits on your card.”</p>
-        <p class="msg__note">Reach the team in the app, or call Onyx on his own line. Either way they know who you are, what the job is, and what they did an hour ago — because every Spark keeps its own memory of the work.</p>
-      </div>
-    </div>
+<!-- HAND OFF WORK -->
+<section id="work"><div class="wrap">
+  <div class="sec-head rv"><span class="kicker">In the business</span>
+    <h2>Hand off work in every part of your day.</h2>
+    <p class="lead">Start where the work piles up. Real jobs, done by the real team — the record is the proof.</p></div>
+  <div class="ba">
+    <article class="bacard rv"><span class="tag">Help &amp; answers</span><h3>Questions answered, reports handled.</h3>
+      <p>The Spark Help Center answers first — plans, reports, anything — and hands you a ticket link only when a person has to act.</p>
+      <div class="ba__cols"><div class="ba__col before"><b>Before</b><p>Questions pile up with nobody answering.</p></div>
+      <div class="ba__col after"><b>After</b><p>Answered on the spot — a person steps in when it matters.</p></div></div></article>
+    <article class="bacard rv"><span class="tag">Research</span><h3>The facts gathered before anyone builds.</h3>
+      <p>Rune reads, searches and gathers, then reports back with what she found — so nobody builds on a guess.</p>
+      <div class="ba__cols"><div class="ba__col before"><b>Before</b><p>Work starts on a guess.</p></div>
+      <div class="ba__col after"><b>After</b><p>Three quotes, gathered and saved in one note.</p></div></div></article>
+    <article class="bacard rv"><span class="tag">Building</span><h3>Files made, not just described.</h3>
+      <p>Talon works on the real computer — files, notes, setups and first drafts — and every step lands in the action record.</p>
+      <div class="ba__cols"><div class="ba__col before"><b>Before</b><p>A chat answer you still have to go and make yourself.</p></div>
+      <div class="ba__col after"><b>After</b><p>quotes.txt, written on the computer at 9:14.</p></div></div></article>
   </div>
-</section>
+</div></section>
 
-<!-- ===== HOW IT WORKS ===== -->
-<section id="how" aria-labelledby="how-h">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">How it works</span>
-      <h2 id="how-h">Three steps. That's the job.</h2>
-      <p class="lead">From brief to done, this is all there is to it — no setup, no machine to keep running at home. The Sparks and their computer live on Ferrum's side.</p>
-    </div>
-    <ol class="steps">
-      <li class="step reveal" style="--i:0">
-        <span class="step__n">1</span>
-        <h3>Brief the team</h3>
-        <p>Tell Onyx what you need, in chat or by phone. He takes the brief, plans the job, and the work starts on the computer.</p>
-      </li>
-      <li class="step reveal" style="--i:1">
-        <span class="step__n">2</span>
-        <h3>Watch the work</h3>
-        <p>The computer screen is live in the app, and the action record shows every step as it happens. Open the screen to watch — or take over. If it isn't in the record, it didn't happen.</p>
-      </li>
-      <li class="step reveal" style="--i:2">
-        <span class="step__n">3</span>
-        <h3>Approve, then it ships</h3>
-        <p>Anything that reaches the outside world — sending, posting, deleting, spending — waits on your approval card. Nothing risky moves without your tap. Then Onyx reports back.</p>
-      </li>
-    </ol>
-
-    <div class="record reveal" aria-label="Sample action record">
-      <div class="record__bar">
-        <b>Action record</b><span class="record__sample">sample job</span><span class="record__count" id="logcount">0 / 5 steps</span>
-      </div>
-      <ol class="log" id="log">
-        <li><img class="face" src="assets/onyx.svg" alt="" width="34" height="34"><span class="t">Brief received — the job is on the board<small>Onyx · Host</small></span><time>9:02</time><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg></li>
-        <li><img class="face" src="assets/rune.svg" alt="" width="34" height="34"><span class="t">Gathered the three print quotes into one note<small>Rune · Scout</small></span><time>9:09</time><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg></li>
-        <li><img class="face" src="assets/talon.svg" alt="" width="34" height="34"><span class="t">Wrote quotes.txt on the computer<small>Talon · Builder</small></span><time>9:14</time><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg></li>
-        <li><img class="face" src="assets/onyx.svg" alt="" width="34" height="34"><span class="t">Lesson saved: confirm the file name before writing<small>Onyx · Host</small></span><time>9:15</time><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg></li>
-        <li class="approve-li">
-          <div class="approve" id="approve">
-            <div class="approve__h"><img class="face" src="assets/onyx.svg" alt="" width="30" height="30"><b>Needs you:</b> Delete the old drafts folder?</div>
-            <div class="row"><span class="do">Do it</span><span class="dont">Don't</span></div>
-            <p class="approve__note">An approval card, as it appears in the app. This sample ends the way the real thing does — with <b>Don't</b>. The delete never ran.</p>
-          </div>
-        </li>
-        <li><img class="face" src="assets/onyx.svg" alt="" width="34" height="34"><span class="t">Done — record updated. Nothing deleted.<small>Onyx · Host</small></span><time>9:16</time><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg></li>
-      </ol>
-    </div>
+<!-- JOBS -->
+<section class="band" id="jobs"><div class="wrap">
+  <div class="sec-head rv"><span class="kicker">Jobs</span>
+    <h2>Start with a Spark that knows the job.</h2>
+    <p class="lead">Don't start from a blank chat. Pick the teammate whose job it is, and give them work.</p></div>
+  <div class="jobs">
+    <article class="jcard onyx rv"><img class="face" src="assets/onyx.svg" alt=""><div class="role" style="margin-top:14px">Host · Chief of staff</div><h3>Onyx</h3><p>Takes your brief, plans the job, runs the room and brings back the result — with the record to prove it. The first face you talk to, in chat or on his phone line.</p></article>
+    <article class="jcard rune rv"><img class="face" src="assets/rune.svg" alt=""><div class="role" style="margin-top:14px">Scout · Research</div><h3>Rune</h3><p>Researches accounts and questions, gathers the facts and prices, and leaves you a findings note you can trust — no building on guesses.</p></article>
+    <article class="jcard talon rv"><img class="face" src="assets/talon.svg" alt=""><div class="role" style="margin-top:14px">Builder · Makes the thing</div><h3>Talon</h3><p>Writes the files, opens the apps and works the mouse, step by step — and every build step lands in the action record.</p></article>
   </div>
-</section>
+  <p class="jobs-note">One Spark in the Ironworks app, or all three in The Spark app.</p>
+</div></section>
 
-<!-- ===== SAFETY ===== -->
-<section id="safety" class="band" aria-labelledby="safety-h">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">Safety, built in</span>
-      <h2 id="safety-h">Helpful, and held to account.</h2>
-      <p class="lead">A team that can do real work has to answer for it. Three layers do that job — plus one hard rule underneath them all.</p>
-    </div>
-    <div class="sgrid">
-      <div class="scard reveal" style="--i:0">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="m9 11.5 2.2 2.2 4.3-4.2"/></svg></div>
-        <h3>A judge checks first</h3>
-        <p>Every action is screened before it runs. Money, sending, posting, deleting and credentials always stop at the judge — no exceptions.</p>
-      </div>
-      <div class="scard reveal" style="--i:1">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12.5 2.4 2.4 4.6-5"/></svg></div>
-        <h3>Approval cards</h3>
-        <p>Anything risky waits for your tap — Do it, or Don't. Nothing moves on a guess, and the card says plainly what you're approving.</p>
-      </div>
-      <div class="scard reveal" style="--i:2">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg></div>
-        <h3>The record</h3>
-        <p>Every action the team takes is written into a record you can reopen any time. If it isn't in the record, it didn't happen.</p>
-      </div>
-      <div class="scard reveal" style="--i:3">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg></div>
-        <h3>Contained, always</h3>
-        <p>The Sparks run inside Ferrum's service and never leave it. No copies elsewhere, no wandering off — that's the rule they were built under.</p>
-      </div>
-      <div class="scard reveal" style="--i:4">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4a4 4 0 0 0-4 4v.5A3.5 3.5 0 0 0 6 15a3 3 0 0 0 3 5h1a2 2 0 0 0 2-2V4Z"/><path d="M12 4a4 4 0 0 1 4 4v.5A3.5 3.5 0 0 1 18 15a3 3 0 0 1-3 5h-1a2 2 0 0 1-2-2"/></svg></div>
-        <h3>Lessons that stick</h3>
-        <p>Lessons from every job are kept and recalled, so the team gets better at your work instead of starting from zero each morning.</p>
-      </div>
-      <div class="scard reveal" style="--i:5">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
-        <h3>Its own phone line</h3>
-        <p>Onyx has his own number and answers calls. Talk to the host like a person — the memory and the record come with him.</p>
-      </div>
-    </div>
+<!-- SECURITY -->
+<section id="security"><div class="wrap">
+  <div class="sec-head rv"><span class="kicker">Security</span>
+    <h2>Clear security review with confidence.</h2>
+    <p class="lead">Every Spark works inside the limits you set, on its own machine, with your credentials kept safe.</p></div>
+  <div class="sgrid">
+    <article class="scard rv"><h3>One machine per team</h3><p>Your Sparks get their own cloud computer, and only your Sparks can use it. Watch it live, or take control yourself.</p></article>
+    <article class="scard rv"><h3>Credentials stay with you</h3><p>Passwords and payment details stay private. Sparks work inside Ferrum's service — never outside it.</p></article>
+    <article class="scard rv"><h3>Approval before it ships</h3><p>You choose which actions need a yes — sending, spending, deleting and publishing always wait on your card.</p></article>
   </div>
-</section>
+  <div class="contain rv"><img class="face" src="assets/onyx.svg" alt="" width="52" height="52"><div><h3>Contained, always — and a judge checks first.</h3><p>Every action is screened by the safety judge before it runs, and the Sparks run inside Ferrum's service and never leave it. That's the rule they were built under.</p></div></div>
+</div></section>
 
-<!-- ===== PRICING ===== -->
-<section id="pricing" aria-labelledby="price-h">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">Pricing · Black Friday sale</span>
-      <h2 id="price-h">Limited time offer.</h2>
-      <p class="lead">Ferrum's first Black Friday sale is on — sale prices hold until after Christmas. Every plan comes with the same judge, the same approval cards, and the same record.</p>
+<!-- PRICING -->
+<section style="padding-top:0" id="pricing"><div class="wrap">
+  <div class="price-strip rv"><div style="display:flex;gap:26px;justify-content:center;align-items:center;margin-bottom:18px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px;font-weight:800"><img src="assets/ferrum-shield.svg" alt="" width="38" height="38">Ferrum</span><span style="display:flex;align-items:center;gap:8px;font-weight:800"><img class="face" src="assets/onyx.svg" alt="" width="38" height="38">The Spark</span><span style="display:flex;align-items:center;gap:8px;font-weight:800"><img src="assets/nova-studios.svg" alt="" width="38" height="38">Nova Studios</span></div>
+    <span class="kicker">Pricing · Black Friday sale</span>
+    <h2>Included with the team plan — on sale until after Christmas.</h2>
+    <p class="lead">Nova Studios is included in the same subscription. Nobody is charged until launch.</p>
+    <div class="prices">
+      <div class="pill"><b>$45</b> / month during the sale<small>Three Sparks · then $60</small></div>
+      <div class="pill"><b>$15</b> / month during the sale<small>One Spark in Ironworks · then $20</small></div>
+      <div class="pill"><b>$100</b> / seat during the sale<small>Spark Seats for business · then $200</small></div>
     </div>
-    <div class="offer reveal">
-      <div class="offer-brands"><div class="offer-brands__item"><img src="assets/ferrum-shield.svg" alt="" width="42" height="42"><span>Ferrum</span></div><div class="offer-brands__item"><img class="face face--tile" src="assets/onyx.svg" alt="" width="42" height="42"><span>The Spark</span></div><div class="offer-brands__item"><img src="assets/nova-studios.svg" alt="" width="42" height="42"><span>Nova Studios</span></div></div>
-      <div class="offer-bundle"><img src="assets/nova-studios.svg" alt="" width="38" height="38"><p><b>Nova Studios included.</b> One subscription gets the whole thing — when you pay for a subscription, Nova Studios comes with it.</p></div>
-      <div class="offer-count" role="timer" aria-label="Time left in the sale">
-        <div class="offer-cell"><b id="cd-d">--</b><small>DAYS</small></div>
-        <div class="offer-cell"><b id="cd-h">--</b><small>HR</small></div>
-        <div class="offer-cell"><b id="cd-m">--</b><small>MIN</small></div>
-        <div class="offer-cell"><b id="cd-s">--</b><small>SEC</small></div>
-      </div>
-      <div class="offer-tabs" role="tablist" aria-label="Plans">
-        <button class="offer-tab is-on" role="tab" aria-selected="true" data-panel="panel-team">Three Sparks</button>
-        <button class="offer-tab" role="tab" aria-selected="false" data-panel="panel-one">One Spark</button>
-        <button class="offer-tab" role="tab" aria-selected="false" data-panel="panel-seats">Spark Seats</button>
-      </div>
-      <div class="offer-panel" id="panel-team" role="tabpanel" aria-label="Three Sparks">
-        <div class="plat__h"><span class="faces"><img class="face" src="assets/onyx.svg" alt="" width="46" height="46"><img class="face" src="assets/rune.svg" alt="" width="46" height="46"><img class="face" src="assets/talon.svg" alt="" width="46" height="46"></span><div><h3>Three Sparks</h3><small>In The Spark app</small></div></div>
-        <ul class="offer-benefits">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Onyx, Rune and Talon — host, scout and builder</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Their own computer, hands and phone line</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Lessons, the safety judge and approval cards included</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Nova Studios included — one subscription, the whole thing</li>
-        </ul>
-        <div class="offer-box">
-          <p class="offer-price">$45</p>
-          <p class="offer-per">per month during the sale</p>
-          <p class="offer-then">Then $60 monthly</p>
-        </div>
-        <p class="offer-renew">Renews at $60 a month after the offer ends, cancel anytime.</p>
-        <a class="offer-claim" href="discuss.html">Claim at launch — December 22</a>
-      </div>
-      <div class="offer-panel" id="panel-one" hidden role="tabpanel" aria-label="One Spark">
-        <div class="plat__h"><span class="faces"><img class="face" src="assets/onyx.svg" alt="" width="46" height="46"></span><div><h3>One Spark</h3><small>Inside the Ironworks app</small></div></div>
-        <ul class="offer-benefits">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>One Spark, working inside Ironworks</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>The same hands, memory and lessons</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>The same judge and approval cards</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Nova Studios included — one subscription, the whole thing</li>
-        </ul>
-        <div class="offer-box">
-          <p class="offer-price">$15</p>
-          <p class="offer-per">per month during the sale</p>
-          <p class="offer-then">Then $20 monthly</p>
-        </div>
-        <p class="offer-renew">Renews at $20 a month after the offer ends, cancel anytime.</p>
-        <a class="offer-claim" href="discuss.html">Claim at launch — December 22</a>
-      </div>
-      <div class="offer-panel" id="panel-seats" hidden role="tabpanel" aria-label="Spark Seats">
-        <div class="plat__h"><span class="faces"><img class="face" src="assets/onyx.svg" alt="" width="46" height="46"><img class="face" src="assets/rune.svg" alt="" width="46" height="46"><img class="face" src="assets/talon.svg" alt="" width="46" height="46"></span><div><h3>Spark Seats</h3><small>For businesses</small></div></div>
-        <ul class="offer-benefits">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>One seat for each person at your business</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Every seat gets the same judge and approval cards</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.2 9.5"/></svg>Its own subscription — separate from the other plans, and you can add seats as your team grows</li>
-        </ul>
-        <div class="offer-box">
-          <p class="offer-price">$100</p>
-          <p class="offer-per">per seat, per month during the sale</p>
-          <p class="offer-then">Then $200 monthly</p>
-        </div>
-        <p class="offer-renew">Renews at $200 a month after the offer ends, cancel anytime.</p>
-        <a class="offer-claim" href="discuss.html">Claim at launch — December 22</a>
-      </div>
-    </div>
-    <p class="price-note reveal"><b>Subscriptions aren't open yet</b> — nobody is charged until they are. The Spark launches December 22, 2026, and pricing opens with it — at the sale prices above, which stay until after Christmas. Read the <a href="pricing-policy.html">pricing &amp; seats policy</a>.</p>
+    <a class="btn btn--primary" href="discuss.html">Claim at launch — December 22</a>
   </div>
-</section>
+</div></section>
 
-<!-- ===== FAQ ===== -->
-<section id="faq" class="band" aria-labelledby="faq-h">
-  <div class="wrap">
-    <div class="sec-head sec-head--center reveal">
-      <span class="kicker">Before you ask</span>
-      <h2 id="faq-h">Frequently asked.</h2>
-    </div>
-    <div class="faq">
-      <details class="reveal"><summary>What is The Spark?<i aria-hidden="true"></i></summary><div class="ans"><div><p>A team of three AI assistants — Onyx, Rune and Talon — who live in an app and work on their own real computer. You brief them in chat or by phone, watch them work on a live screen, and approve anything risky before it happens. Onyx hosts, Rune scouts, Talon builds.</p></div></div></details>
-      <details class="reveal"><summary>When does it launch?<i aria-hidden="true"></i></summary><div class="ans"><div><p>December 22, 2026. Subscriptions open at launch — until then, nobody is charged for anything.</p></div></div></details>
-      <details class="reveal"><summary>What can they actually do?<i aria-hidden="true"></i></summary><div class="ans"><div><p>Real work on a real computer: write and edit files and notes, open apps, work the mouse, gather and read, and answer Onyx's phone line. Every action is written into a record you can check. And they don't guess at the risky steps — those stop and ask you first.</p></div></div></details>
-      <details class="reveal"><summary>Is it safe?<i aria-hidden="true"></i></summary><div class="ans"><div><p>Three layers. A safety judge checks actions before they run — money, sending, posting, deleting and credentials always stop for your approval card. The action record shows everything that happened. And the Sparks are contained: they run inside Ferrum's service and never leave it.</p></div></div></details>
-      <details class="reveal"><summary>What do I need?<i aria-hidden="true"></i></summary><div class="ans"><div><p>A phone and the app. The Sparks and their computer run on Ferrum's side, so there's no machine to set up or keep on at home.</p></div></div></details>
-      <details class="reveal"><summary>Who makes The Spark?<i aria-hidden="true"></i></summary><div class="ans"><div><p>Ferrum, an independent AI company. The Spark — and Onyx, Rune and Talon themselves — were designed and built by Jakob, Ferrum's founder.</p></div></div></details>
-    </div>
+<!-- CLOSING -->
+<section style="padding-top:0" id="get"><div class="wrap">
+  <div class="closing rv"><h2>Get started on your own.</h2>
+    <p>The Spark launches December 22, 2026. Follow Ferrum — on launch day, the team reports for work.</p>
+    <a class="btn btn--primary" href="https://x.com/FerrumFoundry" target="_blank" rel="noopener">Follow Ferrum on X</a>
   </div>
-</section>
-
-<!-- ===== CLOSING CTA ===== -->
-<section id="get" aria-labelledby="get-h">
-  <div class="wrap">
-    <div class="closing reveal">
-      <div class="closing__head">
-        <img class="face" src="assets/onyx.svg" alt="Onyx's face" width="96" height="96">
-        <div>
-          <h2 id="get-h">Meet your team.</h2>
-          <p class="lead">The Spark launches December 22, 2026. Follow Ferrum — on launch day, the team reports for work.</p>
-        </div>
-      </div>
-      <div class="closing__cta">
-        <a class="btn btn--light" href="https://x.com/FerrumFoundry" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.4l7.3-8.3L2.7 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>Follow Ferrum on X</a>
-      </div>
-      <p class="closing__note"><b>What's next:</b> between now and launch, the team is in final testing — the judge, the lessons and the phone line are being put through their paces, and launch updates land on X first.</p>
-      <p class="notice" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>No downloads here — on purpose. During early access the app is shared by invitation, never by public link, so there is no official Spark download anywhere yet.</span></p>
-    </div>
-  </div>
-</section>
+</div></section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div><a class="brand" href="#top"><img class="face face--tile" src="assets/onyx.svg" alt="" width="34" height="34">The Spark</a><p style="margin-top:12px">The Spark is a <span class="ferrum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5 20.5 7.3v9.4L12 21.5 3.5 16.7V7.3Z" fill="#E11D48" stroke="none"/><path d="M9.5 16.5v-9h5.5M9.5 12h4" stroke="#FAFAF7" stroke-width="2.2"/></svg>FERRUM</span> project. Created by <b>Jakob</b>.</p></div>
-    <nav aria-label="Footer"><a href="#team">Team</a><a href="#app">Watch them work</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="changes.html">What's changing</a><a href="discuss.html">Discussion</a><a href="https://ferrumfoundry.github.io/foundry/privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-    <p style="width:100%;font-size:13px">© 2026 Ferrum. Fonts: Baloo 2 and Nunito, SIL Open Font License.</p>
-  </div>
-</footer>
-<script src="js/site.js" defer></script>
+<footer><div class="wrap foot">
+  <span><b>The Spark</b> — a Ferrum project. Created by Jakob.</span>
+  <span style="display:flex;gap:16px;flex-wrap:wrap"><a href="changes.html">What's changing</a><a href="discuss.html">Discussion</a><a href="help.html">Help Center</a><a href="spark-terminal.html">Spark Terminal</a><a href="pricing-policy.html">Pricing policy</a><a href="terms.html">Terms</a><a href="https://ferrumfoundry.github.io/foundry/privacy.html">Privacy</a></span>
+  <span>© 2026 Ferrum</span>
+</div></footer>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en, i){
+      if(en.isIntersecting){
+        var el = en.target;
+        var sibs = Array.prototype.indexOf.call(el.parentNode.children, el);
+        el.style.transitionDelay = Math.min(sibs,5)*0.07 + 's';
+        el.classList.add('in'); io.unobserve(el);
+      }
+    });
+  }, {threshold: 0.12});
+  els.forEach(function(e){ io.observe(e); }); setTimeout(function(){ els.forEach(function(e){ e.classList.add('in'); }); }, 4000);
+})();
+</script>
 </body>
 </html>
