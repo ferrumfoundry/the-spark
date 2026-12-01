@@ -4,30 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Help Center | The Spark — Ferrum</title>
-<meta name="description" content="The Spark Help Center: chat with Ferrum's support agent, open a support ticket, and find answers about plans, cancellations and refunds.">
+<meta name="description" content="The Spark Help Center is closed for maintenance right now.">
 <link rel="icon" href="assets/onyx.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <style>
-  .chat-card{max-width:760px;margin:0 auto;background:#fff;border:1px solid #EFE9E2;border-radius:20px;box-shadow:0 10px 30px rgba(26,16,35,.06);overflow:hidden}
-  .chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #EFE9E2;background:#FBF7FF}
-  .chat-head img{border-radius:10px}
-  .chat-head b{font-family:"Baloo 2",sans-serif;font-size:18px;color:#1A1023}
-  .chat-head span{display:block;font-size:13px;color:#6E6880}
-  .chat-log{padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-height:220px;max-height:420px;overflow-y:auto}
-  .msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
-  .msg--agent{background:#F1EAFB;color:#1A1023;align-self:flex-start;border-bottom-left-radius:4px}
-  .msg--user{background:#E11D48;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-  .msg a{color:#7C3AED;font-weight:700}
-  .msg--user a{color:#fff}
-  .chat-form{display:flex;gap:10px;padding:14px;border-top:1px solid #EFE9E2}
-  .chat-form input{flex:1;padding:12px 14px;border:2px solid #E7E0F5;border-radius:999px;font:inherit;font-size:15px;color:#1A1023;background:#fff}
-  .chat-form input:focus{outline:none;border-color:#7C3AED}
-  .ticket-code{font-family:"Baloo 2",sans-serif;font-size:22px;color:#7C3AED;letter-spacing:1px}
-  .maint-banner{max-width:760px;margin:0 auto 18px;background:#FFF4E0;border:1px solid #F0D9A8;color:#7A5200;border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.5}
-  .maint-banner a{color:#7C3AED;font-weight:700}
+  .closed-card{max-width:760px;margin:0 auto;background:#FFF4E0;border:1px solid #F0D9A8;border-radius:20px;box-shadow:0 10px 30px rgba(26,16,35,.06);padding:34px 30px;text-align:center}
+  .closed-card h2{font-family:"Baloo 2",sans-serif;color:#1A1023;margin:0 0 10px}
+  .closed-card p{color:#7A5200;line-height:1.6;margin:0}
+  .closed-card a{color:#7C3AED;font-weight:700}
 </style>
 </head>
 <body>
@@ -56,42 +43,14 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">Help Center</span>
-      <h1 id="help-h" style="font-size:clamp(34px,5vw,52px)">How can we help?</h1>
-      <p class="lead">Talk to our support agent — an AI that answers right away from Ferrum's published policies. If a person is needed, it will hand you a support ticket and someone will be in there shortly.</p>
+      <h1 id="help-h" style="font-size:clamp(34px,5vw,52px)">Sorry, this page is closed right now</h1>
+      <p class="lead">The Spark Help Center is under maintenance and isn't taking questions at the moment.</p>
     </div>
 
-    <div class="maint-banner" id="maintbanner" role="alert" style="display:none">
-      <b>Help Center maintenance:</b> our support agent is down right now, so the chat can't answer. We're working on bringing it back. You can still <a href="#ticket">open a support ticket</a> below — someone will be in there shortly — and the quick answers on this page still work.
-    </div>
-
-    <div class="chat-card reveal" role="region" aria-label="Support chat">
-      <div class="chat-head">
-        <img src="assets/onyx.svg" alt="" width="40" height="40">
-        <div><b>Spark Support</b><span id="chatstatus">Ferrum's support agent · an AI · answers right away</span></div>
-      </div>
-      <div class="chat-log" id="chatlog" aria-live="polite">
-        <div class="msg msg--agent">Hi, I'm the Spark support agent — an AI here to help with questions about The Spark: plans, prices, the free plan, cancellations, refunds, and how the Sparks work. What can I help with?</div>
-      </div>
-      <form class="chat-form" id="chatform">
-        <input id="chatinput" type="text" autocomplete="off" placeholder="Type your question…" aria-label="Type your question" maxlength="2000">
-        <button class="btn btn--primary btn--sm" id="chatsend" type="submit">Send</button>
-      </form>
-    </div>
-
-    <div class="team" style="grid-template-columns:1fr;max-width:760px;margin:26px auto 0">
-      <article class="tcard reveal" id="ticket" style="--i:0;--tint:#F1EAFB;--accent:#7C3AED">
-        <h3>Support tickets</h3>
-        <p>For a refund request, an account problem, or an appeal, open a support ticket. Tap the button and you'll get a ticket code — post it with your question on our <a href="https://github.com/ferrumfoundry/the-spark/discussions" target="_blank" rel="noopener">Discussion board</a>, and someone will be in there shortly.</p>
-        <p><button class="btn btn--primary btn--sm" id="ticketbtn" type="button">Open a support ticket</button></p>
-        <p id="ticketout" style="display:none">Your ticket code is <span class="ticket-code" id="ticketcode"></span> — include it in your post on the <a href="https://github.com/ferrumfoundry/the-spark/discussions" target="_blank" rel="noopener">Discussion board</a> so we can find you fast. Someone will be in there shortly.</p>
-      </article>
-      <article class="tcard reveal" style="--i:1;--tint:#FDECEF;--accent:#E11D48">
-        <h3>Quick answers</h3>
-        <p><b>When does The Spark launch?</b> December 22, 2026. Subscriptions are not open yet, and nobody is charged before launch.<br>
-        <b>How do I cancel?</b> Anytime, free — no cancellation fee, ever, and your access runs to the end of the paid month.<br>
-        <b>Refunds?</b> A full refund within 7 days of a charge. See the <a href="terms.html">Terms</a> for the plain wording.<br>
-        <b>What are the plans?</b> A free plan, $20/month for one Spark, $60/month for all three, and Spark Seats for businesses — the full rules are in the <a href="pricing-policy.html">pricing &amp; seats policy</a>.</p>
-      </article>
+    <div class="closed-card reveal" role="alert">
+      <h2>We'll be back soon</h2>
+      <p>We're working on the Help Center and will reopen it as soon as it's ready. Thank you for your patience.<br><br>
+      If you need help right now, you can still reach us on our <a href="https://github.com/ferrumfoundry/the-spark/discussions" target="_blank" rel="noopener">Discussion board</a>.</p>
     </div>
   </div>
 </section>
@@ -105,95 +64,5 @@
   </div>
 </footer>
 <script src="js/site.js" defer></script>
-<script>
-(function(){
-  var ENDPOINT = "https://ferrum-door.onrender.com/supportchat";
-  var TICKET = "https://ferrumfoundry.github.io/the-spark/help.html#ticket";
-  var log = document.getElementById("chatlog");
-  var form = document.getElementById("chatform");
-  var input = document.getElementById("chatinput");
-  var send = document.getElementById("chatsend");
-  var banner = document.getElementById("maintbanner");
-  var status = document.getElementById("chatstatus");
-  var history = [];
-  var probeTimer = null;
-  var MAINTENANCE = true; /* Forced maintenance mode (Jakob, 2026-12-01): banner always on, chat paused. Set to false to return to automatic detection. */
-  function add(text, who){
-    var d = document.createElement("div");
-    d.className = "msg " + (who === "user" ? "msg--user" : "msg--agent");
-    d.textContent = text;
-    log.appendChild(d);
-    log.scrollTop = log.scrollHeight;
-    return d;
-  }
-  function post(body, ms){
-    var ctl = new AbortController();
-    var t = setTimeout(function(){ ctl.abort(); }, ms);
-    return fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify(body), signal: ctl.signal})
-      .finally(function(){ clearTimeout(t); });
-  }
-  function setDown(down){
-    if (down){
-      banner.style.display = "block";
-      status.textContent = "Temporarily down for maintenance — tickets still open below";
-      if (!probeTimer) probeTimer = setInterval(probe, 60000);
-    } else {
-      banner.style.display = "none";
-      status.textContent = "Ferrum's support agent · an AI · answers right away";
-      if (probeTimer){ clearInterval(probeTimer); probeTimer = null; }
-    }
-  }
-  function probe(){
-    post({text:""}, 30000)
-      .then(function(r){ return r.json(); })
-      .then(function(){ setDown(false); })
-      .catch(function(){ setDown(true); });
-  }
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    if (MAINTENANCE) return;
-    var text = input.value.trim();
-    if (!text) return;
-    add(text, "user");
-    history.push({role:"user", content:text});
-    input.value = "";
-    send.disabled = true;
-    var wait = add("One moment…", "agent");
-    post({text:text, history:history.slice(-7, -1)}, 90000)
-      .then(function(r){ return r.json(); })
-      .then(function(j){
-        if (j && j.reply){
-          setDown(false);
-          wait.textContent = j.reply;
-          history.push({role:"assistant", content:j.reply});
-        } else {
-          setDown(true);
-          wait.textContent = "I couldn't answer just now. You can open a support ticket here: " + TICKET + " — someone will be in there shortly.";
-        }
-        log.scrollTop = log.scrollHeight;
-      })
-      .catch(function(){
-        setDown(true);
-        wait.textContent = "I couldn't answer just now. You can open a support ticket here: " + TICKET + " — someone will be in there shortly.";
-      })
-      .finally(function(){ send.disabled = false; input.focus(); });
-  });
-  if (MAINTENANCE){
-    banner.style.display = "block";
-    status.textContent = "Down for maintenance — tickets still open below";
-    input.disabled = true;
-    send.disabled = true;
-    input.placeholder = "Chat is paused during maintenance — please open a ticket below";
-  } else {
-    probe();
-  }
-  document.getElementById("ticketbtn").addEventListener("click", function(){
-    var code = "HC-" + Date.now().toString(36).toUpperCase();
-    document.getElementById("ticketcode").textContent = code;
-    document.getElementById("ticketout").style.display = "block";
-  });
-})();
-</script>
 </body>
 </html>
