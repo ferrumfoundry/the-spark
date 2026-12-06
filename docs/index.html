@@ -112,6 +112,19 @@ section{padding:84px 0}
 .contain{margin-top:18px;background:var(--ink);color:#FAFAF7;border-radius:var(--radius);padding:24px 26px;display:flex;gap:16px;align-items:center}
 .contain h3{font-size:21px}
 .contain p{color:#CFC6DE;font-size:15.5px}
+/* models */
+.mtable{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 22px}
+.mrow{display:grid;grid-template-columns:1.1fr .35fr 2fr;gap:14px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.mrow--head{border-top:none;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 0 4px}
+.mwho b{font-family:"Baloo 2";font-size:19px;display:block}
+.msub{color:var(--muted);font-size:13.5px;font-weight:700}
+.mparam{font-family:"Baloo 2";font-weight:700;font-size:18px}
+.mtrack{height:12px;border-radius:99px;background:var(--tint-v);overflow:hidden}
+.mtrack i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--violet));border-radius:99px}
+.mtrack--test{background:repeating-linear-gradient(45deg,var(--tint-v),var(--tint-v) 10px,#E7DDF7 10px,#E7DDF7 20px)}
+.mscore{display:block;margin-top:6px;font-size:13.5px;color:var(--muted);font-weight:700}
+.mnote{max-width:780px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:15px}
+@media(max-width:720px){.mrow{grid-template-columns:1fr;gap:6px}.mrow--head{display:none}}
 /* pricing strip */
 .price-strip{background:linear-gradient(120deg,var(--tint-r),var(--tint-v));border:1px solid var(--line);border-radius:26px;padding:34px;text-align:center}
 .price-strip h2{font-size:clamp(28px,4vw,38px);margin-bottom:8px}
@@ -331,6 +344,21 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
     <article class="scard rv"><h3>Approval before it ships</h3><p>You choose which actions need a yes — sending, spending, deleting and publishing always wait on your card.</p></article>
   </div>
   <div class="contain rv"><img class="face" src="assets/onyx.svg" alt="" width="52" height="52"><div><h3>Contained, always — and a judge checks first.</h3><p>Every action is screened by the safety judge before it runs, and the Sparks run inside Ferrum's service and never leave it. That's the rule they were built under.</p></div></div>
+</div></section>
+
+<!-- MODELS -->
+<section class="band" id="models"><div class="wrap">
+  <div class="sec-head rv"><span class="kicker">Inside the Sparks</span>
+    <h2>The models behind the Sparks.</h2>
+    <p class="lead">Every Spark runs on its own Ferrum model. We test them ourselves with the Ferrum Research Formula &mdash; the same questions for every model, safety counted double &mdash; and a score appears here only when a full test run is finished and verified.</p></div>
+  <div class="mtable rv">
+    <div class="mrow mrow--head"><span>Model</span><span>Parameters</span><span>Ferrum Index &mdash; higher or lower than the base model</span></div>
+    <div class="mrow"><div class="mwho"><b>Baseline</b><span class="msub">The measuring stick</span></div><span class="mparam">3B</span><div class="mbar"><div class="mtrack"><i style="width:100%"></i></div><span class="mscore">Index 100 &mdash; every model is scored against this</span></div></div>
+    <div class="mrow"><div class="mwho"><b>Bloom</b><span class="msub">Onyx&rsquo;s model &middot; Host</span></div><span class="mparam">3B</span><div class="mbar"><div class="mtrack mtrack--test"></div><span class="mscore">Benchmarking in progress &mdash; verified score publishes when testing completes</span></div></div>
+    <div class="mrow"><div class="mwho"><b>Rune&rsquo;s model</b><span class="msub">Scout</span></div><span class="mparam">3B</span><div class="mbar"><div class="mtrack mtrack--test"></div><span class="mscore">Benchmarking in progress &mdash; verified score publishes when testing completes</span></div></div>
+    <div class="mrow"><div class="mwho"><b>Flint 3.5</b><span class="msub">Talon&rsquo;s model &middot; Builder</span></div><span class="mparam">3B</span><div class="mbar"><div class="mtrack mtrack--test"></div><span class="mscore">Benchmarking in progress &mdash; verified score publishes when testing completes</span></div></div>
+  </div>
+  <p class="mnote rv">How to read it: the Ferrum Index sets the plain base model at <b>100</b>. <b>Higher</b> means the Spark&rsquo;s model beats the base model on our test. <b>Lower</b> means it doesn&rsquo;t &mdash; yet &mdash; and we say so, then we fix it. Scores never change mid-test.</p>
 </div></section>
 
 <!-- PRICING (original offer section, restored 2026-11-30 at Jakob's direction) -->
