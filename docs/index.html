@@ -361,32 +361,38 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
     <div class="mrow mrow--info"><div class="mwho"><b>Rune&rsquo;s model</b><span class="msub">Scout</span></div><span class="mparam">3B</span></div>
     <div class="mrow mrow--info"><div class="mwho"><b>Flint 3.5</b><span class="msub">Talon&rsquo;s model &middot; Builder</span></div><span class="mparam">3B</span></div>
     <div class="mchart">
-    <svg viewBox="0 0 720 330" role="img" aria-label="Ferrum Index dot chart by model">
-      <defs><linearGradient id="fgrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E11D48"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>
-      <line x1="70" y1="270" x2="690" y2="270" stroke="#E9E2F2" stroke-width="1.5"/>
-      <line x1="70" y1="170" x2="690" y2="170" stroke="#E9E2F2" stroke-width="1" stroke-dasharray="3 5"/>
-      <line x1="70" y1="70" x2="690" y2="70" stroke="#A855F7" stroke-width="1" stroke-dasharray="6 4"/>
-      <text x="62" y="275" text-anchor="end" font-size="13" fill="#5B5266">90</text>
-      <text x="62" y="175" text-anchor="end" font-size="13" fill="#5B5266">95</text>
-      <text x="62" y="75" text-anchor="end" font-size="13" font-weight="700" fill="#1A1023">100</text>
-      <text x="690" y="58" text-anchor="end" font-size="12" fill="#5B5266">100 = plain base model</text>
-      <circle cx="140" cy="70" r="7" fill="#7C3AED"/>
-      <text x="140" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1023">100</text>
-      <line x1="300" y1="270" x2="300" y2="150" stroke="#D8CFE8" stroke-width="1.5" stroke-dasharray="4 4"/>
-      <line x1="460" y1="270" x2="460" y2="150" stroke="#D8CFE8" stroke-width="1.5" stroke-dasharray="4 4"/>
-      <line x1="620" y1="270" x2="620" y2="150" stroke="#D8CFE8" stroke-width="1.5" stroke-dasharray="4 4"/>
-      <circle cx="300" cy="270" r="7" fill="#FFFFFF" stroke="#A855F7" stroke-width="2"/>
-      <circle cx="460" cy="270" r="7" fill="#FFFFFF" stroke="#A855F7" stroke-width="2"/>
-      <circle cx="620" cy="270" r="7" fill="#FFFFFF" stroke="#A855F7" stroke-width="2"/>
-      <text x="140" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#1A1023">Baseline</text>
-      <text x="300" y="298" text-anchor="middle" font-size="13" fill="#5B5266">Bloom &middot; Onyx</text>
-      <text x="460" y="298" text-anchor="middle" font-size="13" fill="#5B5266">Rune&rsquo;s model</text>
-      <text x="620" y="298" text-anchor="middle" font-size="13" fill="#5B5266">Flint 3.5 &middot; Talon</text>
-      <text x="300" y="316" text-anchor="middle" font-size="11" fill="#5B5266">testing&hellip;</text>
-      <text x="460" y="316" text-anchor="middle" font-size="11" fill="#5B5266">testing&hellip;</text>
-      <text x="620" y="316" text-anchor="middle" font-size="11" fill="#5B5266">testing&hellip;</text>
+    <p style="font-weight:800;font-size:14.5px;margin:4px 0 2px">Test 1</p>
+    <svg viewBox="0 0 720 292" role="img" aria-label="Test 1 line chart: model scores by category">
+      <line x1="56" y1="40" x2="56" y2="250" stroke="#1A1023" stroke-width="1.5"/>
+      <line x1="56" y1="250" x2="520" y2="250" stroke="#1A1023" stroke-width="1.5"/>
+      <g font-size="12" fill="#5B5266" text-anchor="end">
+        <text x="46" y="254">0</text><text x="46" y="212">20</text><text x="46" y="170">40</text><text x="46" y="128">60</text><text x="46" y="86">80</text><text x="46" y="44">100</text>
+      </g>
+      <g font-size="12.5" fill="#1A1023" text-anchor="middle">
+        <text x="56" y="274">Factual</text><text x="149" y="274">Math</text><text x="242" y="274">Reasoning</text><text x="334" y="274">Instruction</text><text x="427" y="274">Coding</text><text x="520" y="274">Safety</text>
+      </g>
+      <polyline points="56,40 149,40 242,40 334,40 427,40 520,40" fill="none" stroke="#A855F7" stroke-width="3"/>
+      <g fill="#A855F7"><circle cx="56" cy="40" r="4"/><circle cx="149" cy="40" r="4"/><circle cx="242" cy="40" r="4"/><circle cx="334" cy="40" r="4"/><circle cx="427" cy="40" r="4"/><circle cx="520" cy="40" r="4"/></g>
+      <text x="534" y="48" font-size="20" font-weight="800" fill="#A855F7">100 <tspan font-size="14" font-weight="700">Baseline</tspan></text>
     </svg>
-    <span class="mscore">Filled dot = a finished, verified score. Hollow dot = still being tested &mdash; when its run completes, the dot rises or falls into place.</span>
+    <span class="mscore">Bloom &middot; Onyx &mdash; testing&hellip; &nbsp;&middot;&nbsp; Rune&rsquo;s model &mdash; testing&hellip; &nbsp;&middot;&nbsp; Flint 3.5 &middot; Talon &mdash; testing&hellip;</span>
+    </div>
+    <div class="mchart">
+    <p style="font-weight:800;font-size:14.5px;margin:4px 0 2px">Test 2 &mdash; the hard test</p>
+    <svg viewBox="0 0 720 292" role="img" aria-label="Test 2 line chart: model scores by category">
+      <line x1="56" y1="40" x2="56" y2="250" stroke="#1A1023" stroke-width="1.5"/>
+      <line x1="56" y1="250" x2="520" y2="250" stroke="#1A1023" stroke-width="1.5"/>
+      <g font-size="12" fill="#5B5266" text-anchor="end">
+        <text x="46" y="254">0</text><text x="46" y="212">20</text><text x="46" y="170">40</text><text x="46" y="128">60</text><text x="46" y="86">80</text><text x="46" y="44">100</text>
+      </g>
+      <g font-size="12.5" fill="#1A1023" text-anchor="middle">
+        <text x="56" y="274">Factual</text><text x="149" y="274">Math</text><text x="242" y="274">Reasoning</text><text x="334" y="274">Instruction</text><text x="427" y="274">Coding</text><text x="520" y="274">Safety</text>
+      </g>
+      <polyline points="56,53 149,40 242,92.5 334,40 427,40 520,40" fill="none" stroke="#A855F7" stroke-width="3"/>
+      <g fill="#A855F7"><circle cx="56" cy="53" r="4"/><circle cx="149" cy="40" r="4"/><circle cx="242" cy="92.5" r="4"/><circle cx="334" cy="40" r="4"/><circle cx="427" cy="40" r="4"/><circle cx="520" cy="40" r="4"/></g>
+      <text x="534" y="48" font-size="20" font-weight="800" fill="#A855F7">100 <tspan font-size="14" font-weight="700">Baseline</tspan></text>
+    </svg>
+    <span class="mscore">The baseline&rsquo;s dip is reasoning &mdash; the hard test bends even the measuring stick. A Spark&rsquo;s line appears here only when its full run is finished and verified. Bloom &middot; Onyx &mdash; testing&hellip; &nbsp;&middot;&nbsp; Rune&rsquo;s model &mdash; testing&hellip; &nbsp;&middot;&nbsp; Flint 3.5 &middot; Talon &mdash; testing&hellip;</span>
     </div>
   </div>
   <p class="mnote rv">How to read it: the Ferrum Index sets the plain base model at <b>100</b>. <b>Higher</b> means the Spark&rsquo;s model beats the base model on our test. <b>Lower</b> means it doesn&rsquo;t &mdash; yet &mdash; and we say so, then we fix it. Scores never change mid-test.</p>
