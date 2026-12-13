@@ -164,8 +164,8 @@
       <div class="maint-hero__in">
         <div>
           <span class="maint-kicker">Maintenance Area · Outage Center</span>
-          <h1>The Spark is under maintenance</h1>
-          <p class="lede">Ferrum shut The Spark down for maintenance on <b>December 13, 2026</b> to fix safety and reliability bugs found in an audit. Spark chat is paused until Ferrum turns it back on. <b>Nothing is deleted</b> — your account, chats and files stay right where they are. No reopening date or time has been announced yet, and we won't invent one.</p>
+          <h1>The Spark is open</h1>
+          <p class="lede">Ferrum shut The Spark down for maintenance on <b>December 13, 2026</b> to fix safety and reliability bugs found in an audit — and has now reopened it. Spark chat is back on. <b>Nothing was deleted</b> — your account, chats and files stayed right where they were.</p>
           <div class="maint-cta">
             <a class="btn btn--light" href="help.html">Talk to Alex</a>
             <a class="btn btn--outline-light" href="#fixing">See what we're fixing</a>
@@ -175,7 +175,7 @@
           <p class="status-label">Live service status</p>
           <div class="status-big"><span class="status-dot" id="statusdot" aria-hidden="true"></span><span id="statustitle">Checking live status…</span></div>
           <p class="status-sub" id="statussub">Asking Ferrum's service whether The Spark is open or under maintenance.</p>
-          <p class="status-meta" id="statusmeta">Last known update: December 13, 2026 — shut down for maintenance. Nothing is deleted. Alex from Ferrum Support stays reachable.</p>
+          <p class="status-meta" id="statusmeta">Last known update: December 13, 2026 — reopened. Nothing was deleted. Alex from Ferrum Support stays reachable.</p>
           <div class="status-actions">
             <button class="btn btn--primary btn--sm" id="recheck" type="button">Check again</button>
             <a class="btn btn--ghost btn--sm" href="help.html">Help Center</a>
@@ -188,8 +188,8 @@
     <div class="facts" aria-label="Maintenance quick facts">
       <div class="fact fact--rose"><b>Nothing is deleted</b><span>Your account, Sparks, chats and files stay during maintenance.</span></div>
       <div class="fact fact--violet"><b>Alex stays reachable</b><span>Alex from Ferrum Support answers in the app and at the Help Center.</span></div>
-      <div class="fact fact--amber"><b>No reopen time yet</b><span>No date or time is announced. Anyone promising one is guessing.</span></div>
-      <div class="fact fact--green"><b>You can stop retrying</b><span>Take a break and come back when it returns — retrying won't speed it up.</span></div>
+      <div class="fact fact--amber"><b>Reopened December 13</b><span>The maintenance shutdown ended and Spark chat is back on.</span></div>
+      <div class="fact fact--green"><b>Welcome back</b><span>Open the app and pick up where you left off.</span></div>
     </div>
 
     <!-- ===== What bugged out ===== -->
@@ -272,6 +272,7 @@
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span><b>The maintenance shutdown itself</b> — ordered December 13, 2026. Spark chat stays paused until he says reopen.</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span><b>Fixes 1–6 and 8</b> — approved and worked: report logging, atomic safety stores, recorded-age enforcement, crisis-before-throttle, signed identity tokens, fail-closed filter, and live outage status.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span><b>Reopening The Spark</b> — approved by Jakob on December 13, 2026, and done.</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span><b>Nothing deleted, Alex reachable</b> — accounts, chats and files stay; support stays open during maintenance.</span></li>
           </ul>
         </article>
@@ -279,7 +280,6 @@
           <h3>Awaiting Jakob's approval</h3>
           <p>Not decided yet. These do not happen until Jakob calls them.</p>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>Reopening The Spark</b> — no date or time is set, and none will be announced until he approves it.</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>Crisis help outranking the shutdown</b> — whether the 988 response should answer even while the service is shut down (fix 4).</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>The 21+ extra</b> — what, if anything, the 21-and-over age group gets beyond full access.</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>Phone-test verdict</b> — his call on app v1.6.5 / v1.6.6 from a real phone (fix 7), which also gates requiring identity tokens (fix 5).</span></li>
@@ -301,7 +301,8 @@
             <li><b>Maintenance shutdown, reopened the same day.</b> The Spark was shut down to fix hidden bugs from an audit, then reopened later that day. Nothing was deleted.</li>
             <li><b>Preparing to close again.</b> Ferrum announced it was preparing to close for maintenance again, with a heads-up from the moderation team in the app Inbox.</li>
             <li><b>Final notice.</b> The moderation team posted the final “shutting down soon for maintenance” notice in the app Inbox.</li>
-            <li><b>Shut down for maintenance.</b> Spark chat is paused until Ferrum turns it back on. No reopening date or time is announced yet. Nothing is deleted, and Alex stays reachable.</li>
+            <li><b>Shut down for maintenance.</b> Spark chat was paused while Ferrum worked on the fixes. Nothing was deleted, and Alex stayed reachable.</li>
+            <li><b>Reopened.</b> The Spark reopened on December 13, 2026. Spark chat is back on, and nothing was deleted.</li>
           </ul>
         </article>
         <article class="panel">
@@ -348,11 +349,11 @@
     } else {
       dot.className = "status-dot";
       title.textContent = "Couldn't reach the live check";
-      sub.textContent = "We couldn't confirm the live status from your browser just now, so we won't guess. Last known update: December 13, 2026 — The Spark is shut down for maintenance. Nothing is deleted — account, chats and files stay. Alex at the Help Center stays reachable.";
+      sub.textContent = "We couldn't confirm the live status from your browser just now, so we won't guess. Last known update: December 13, 2026 — The Spark has reopened. Nothing was deleted — account, chats and files stayed. Alex at the Help Center stays reachable.";
     }
     var bits = [];
     bits.push(live ? "Live check just now, from Ferrum's service."
-                   : "Last known update: December 13, 2026 — shut down for maintenance. Nothing is deleted.");
+                   : "Last known update: December 13, 2026 — reopened. Nothing was deleted.");
     if (latest) bits.push("Latest app version: v" + latest + ".");
     meta.textContent = bits.join(" ");
   }
