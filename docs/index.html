@@ -53,6 +53,11 @@ section{padding:84px 0}
 .grad{background:linear-gradient(100deg,var(--red),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{max-width:640px;margin:0 auto 26px}
 .hero__cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.flicker{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto 4px}
+.flicker img{width:92px;height:92px;object-fit:cover;border-radius:28px;animation:flickerFloat 3.2s ease-in-out infinite;box-shadow:0 14px 34px rgba(225,29,72,.28)}
+.flicker p{margin:0;text-align:left;font-weight:700;color:var(--ink)}
+.flicker p span{display:block;color:var(--muted);font-weight:600;font-size:14px}
+@keyframes flickerFloat{0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}30%{transform:translateY(-9px) rotate(2deg) scale(1.04)}55%{transform:translateY(-3px) rotate(-1deg) scale(1.02)}75%{transform:translateY(-11px) rotate(3deg) scale(1.05)}}
 .hero__meta{margin-top:18px;color:var(--muted);font-weight:700;font-size:14px}
 /* feature cards */
 .band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -271,6 +276,7 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
     <h1>Work with Sparks <span class="grad">like teammates.</span></h1>
     <p class="lead">Sparks work right in the app, like any teammate. Ask them questions, hand them work, or call them on the phone. They take projects from start to end, learn how you work, and check in when your approval is needed.</p>
     <div class="hero__cta"><a class="btn btn--primary" href="#jobs">Meet the three</a><a class="btn btn--ghost" href="#pricing">See pricing</a></div>
+    <div class="flicker"><img src="assets/flicker.jpg" alt="Flicker, the mascot of The Spark by Ferrum"><p>Meet Flicker<span>The face of The Spark by Ferrum</span></p></div>
     <p class="hero__meta">Coming soon · Three teammates · One real computer</p>
   </div>
 </section>
