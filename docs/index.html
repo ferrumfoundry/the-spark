@@ -67,6 +67,9 @@ section{padding:84px 0}
 @keyframes armWave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-22deg)}55%{transform:rotate(10deg)}80%{transform:rotate(-16deg)}}
 @keyframes eyeBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 @keyframes bodyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.flicker-follow{position:fixed;left:14px;bottom:14px;width:84px;height:84px;z-index:60;opacity:0;pointer-events:none;transform:translateY(24px);transition:opacity .35s ease,transform .35s ease}
+.flicker-follow.on{opacity:1;transform:translateY(0)}
+.flicker-follow svg{width:84px;height:84px;overflow:visible;background:transparent;filter:drop-shadow(0 10px 18px rgba(225,29,72,.30))}
 .hero__meta{margin-top:18px;color:var(--muted);font-weight:700;font-size:14px}
 /* feature cards */
 .band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -494,6 +497,7 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
     <a class="btn btn--primary" href="https://x.com/FerrumFoundry" target="_blank" rel="noopener">Follow Ferrum on X</a>
   </div>
 </div></section>
+<div class="flicker-follow" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="Flicker, the animated mascot of The Spark by Ferrum"><defs><radialGradient id="flickerCore" cx="50%" cy="68%" r="55%"><stop offset="0%" stop-color="#FFB35C"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#E11D48"/></radialGradient></defs><g class="body-bob"><path class="arm-wave" d="M26 64 Q10 58 8 42 Q7 34 13 35 Q20 36 21 46 Q22 54 30 58 Z" fill="#E11D48"/><path d="M74 64 Q88 68 90 80 Q91 88 84 87 Q76 85 72 72 Z" fill="#E11D48"/><path class="flame" d="M50 4 Q58 18 66 24 Q62 14 68 8 Q76 22 80 38 Q88 62 76 80 Q64 96 48 96 Q30 96 21 80 Q13 64 22 46 Q27 36 34 30 Q32 20 38 12 Q41 22 46 26 Q44 14 50 4 Z" fill="#E11D48"/><path class="inner" d="M50 30 Q62 44 68 58 Q74 76 62 86 Q50 94 38 86 Q27 77 33 60 Q38 46 50 30 Z" fill="url(#flickerCore)"/><g class="eye"><ellipse cx="41" cy="64" rx="6.5" ry="8" fill="#1A1023"/><circle cx="43" cy="60" r="2.2" fill="#fff"/></g><g class="eye"><ellipse cx="60" cy="64" rx="6.5" ry="8" fill="#1A1023"/><circle cx="62" cy="60" r="2.2" fill="#fff"/></g><path d="M45 76 Q50 81 56 76" fill="none" stroke="#1A1023" stroke-width="2.6" stroke-linecap="round"/></g></svg></div>
 </main>
 
 <footer><div class="wrap foot">
@@ -557,6 +561,23 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
   }
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(move);}},{passive:true});
   move();
+})();
+</script>
+<script>
+(function(){
+  var follow=document.querySelector('.flicker-follow');
+  if(!follow)return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onScroll(){
+    var y=window.scrollY;
+    follow.classList.toggle('on',y>320);
+    if(!reduced){
+      var hop=Math.abs(Math.sin(y/70))*16;
+      follow.style.marginBottom=hop+'px';
+    }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
 })();
 </script>
 </body>
