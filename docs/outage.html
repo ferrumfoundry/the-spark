@@ -43,6 +43,17 @@
   .status-sub{color:var(--muted);font-size:15.5px;font-weight:600;line-height:1.6;margin-top:12px}
   .status-meta{color:var(--dim);font-size:13.5px;font-weight:700;margin-top:14px;overflow-wrap:anywhere}
   .status-actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+  /* incident banner + sequence (Jakob, 2026-12-13) */
+  .incident-banner{display:none;margin-top:22px;padding:18px 22px;border-radius:20px;background:#FFF1D6;
+    border:2px solid #E8A13A;color:#5C3D05;font-weight:700;line-height:1.55;box-shadow:var(--shadow-sm)}
+  .incident-banner.show{display:block;animation:bannerpop .35s ease-out}
+  .incident-banner b{display:block;font-family:var(--display);font-size:19px;color:#8A5A07;margin-bottom:2px}
+  @keyframes bannerpop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .incident-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;list-style:none;padding:0}
+  .incident-steps li{padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.65);
+    border:1.5px solid #E8C98A;color:#8A5A07;font-size:13.5px;font-weight:800}
+  .incident-steps li.active{background:#E8A13A;border-color:#E8A13A;color:#fff}
+  .incident-steps li.done{background:#E4F5EA;border-color:#9AD3AE;color:#0E6B38}
   /* quick facts */
   .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
   .fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);padding:18px 20px}
@@ -182,6 +193,19 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- ===== Incident banner: pops up when an issue is found ===== -->
+    <div class="incident-banner" id="incidentbanner" role="alert">
+      <b>We found an issue with the service. We're trying to fix the problem.</b>
+      <span id="incidenttext">We're investigating elevated errors in The Spark. We will not claim a fix until we've found the problem first.</span>
+      <ol class="incident-steps" id="incidentsteps" aria-label="Incident status sequence">
+        <li data-phase="investigating">Investigating</li>
+        <li data-phase="identified">Identified</li>
+        <li data-phase="mitigation">Mitigation applied</li>
+        <li data-phase="monitoring">Monitoring</li>
+        <li data-phase="resolved">Resolved</li>
+      </ol>
     </div>
 
     <!-- ===== Quick facts ===== -->
@@ -337,7 +361,31 @@
   var title = document.getElementById("statustitle");
   var sub = document.getElementById("statussub");
   var meta = document.getElementById("statusmeta");
-  function show(state, live, message, latest){
+  var PHASES = ["investigating","identified","mitigation","monitoring","resolved"];
+  var PHASE_TEXT = {
+    investigating: "We're investigating elevated errors in The Spark. We will not claim a fix until we've found the problem first.",
+    identified: "We've identified the problem and are working on implementing a mitigation.",
+    mitigation: "We've applied a mitigation and are monitoring the affected services to confirm recovery.",
+    monitoring: "We're monitoring The Spark to confirm stable recovery.",
+    resolved: "All affected services are operating normally again."
+  };
+  function incident(state, phase){
+    var banner = document.getElementById("incidentbanner");
+    var text = document.getElementById("incidenttext");
+    if (state !== "maintenance" && !phase){ banner.className = "incident-banner"; return; }
+    // Honest sequence: maintenance with no reported phase = Investigating only.
+    // Never claim mitigation before the service reports identified/mitigation.
+    if (PHASES.indexOf(phase) < 0) phase = "investigating";
+    banner.className = "incident-banner show";
+    text.textContent = PHASE_TEXT[phase];
+    var items = document.querySelectorAll("#incidentsteps li");
+    var idx = PHASES.indexOf(phase);
+    items.forEach(function(li, i){
+      li.className = i < idx ? "done" : (i === idx ? "active" : "");
+    });
+  }
+  function show(state, live, message, latest, phase){
+    incident(state, phase);
     if (state === "open"){
       dot.className = "status-dot open";
       title.textContent = "The Spark is open";
@@ -366,7 +414,8 @@
       .then(function(j){
         clearTimeout(t);
         if (j && (j.state === "open" || j.state === "maintenance"))
-          show(j.state, true, typeof j.message === "string" ? j.message : "", j.latest || "");
+          show(j.state, true, typeof j.message === "string" ? j.message : "", j.latest || "",
+               typeof j.incident_phase === "string" ? j.incident_phase : "");
         else show("unknown", false, "", "");
       })
       .catch(function(){ clearTimeout(t); show("unknown", false, "", ""); });
