@@ -70,6 +70,19 @@ section{padding:84px 0}
 .flicker-follow{position:fixed;left:14px;bottom:14px;width:84px;height:84px;z-index:60;opacity:0;pointer-events:none;transform:translateY(24px);transition:opacity .35s ease,transform .35s ease}
 .flicker-follow.on{opacity:1;transform:translateY(0)}
 .flicker-follow svg{width:84px;height:84px;overflow:visible;background:transparent;filter:drop-shadow(0 10px 18px rgba(225,29,72,.30))}
+.flicker-intro{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;align-items:flex-end;gap:10px;transform:translateX(130%);transition:transform .7s cubic-bezier(.2,.9,.25,1.15)}
+.flicker-intro.on{transform:translateX(0)}
+.flicker-intro svg{width:118px;height:118px;overflow:visible;background:transparent;filter:drop-shadow(0 12px 22px rgba(225,29,72,.32))}
+.flicker-bubble{background:#fff;border:2px solid var(--red);border-radius:20px 20px 4px 20px;padding:14px 16px;max-width:260px;box-shadow:0 18px 40px rgba(26,16,35,.16)}
+.flicker-bubble b{display:block;font-size:18px;margin-bottom:4px}
+.flicker-bubble p{margin:0 0 10px;color:var(--muted);font-weight:600;font-size:14px}
+.flicker-bubble button{border:0;cursor:pointer;font-weight:800;border-radius:99px;padding:9px 14px;background:linear-gradient(90deg,var(--red),var(--violet));color:#fff;margin-right:6px}
+.flicker-bubble .later{background:#F1EAF7;color:var(--ink)}
+.trailer-modal{position:fixed;inset:0;z-index:90;background:rgba(26,16,35,.78);display:none;align-items:center;justify-content:center;padding:18px}
+.trailer-modal.on{display:flex}
+.trailer-box{background:#fff;border-radius:24px;padding:16px;max-width:920px;width:100%}
+.trailer-box video{width:100%;border-radius:16px;display:block;background:#1A1023}
+.trailer-box button{margin-top:12px;border:0;cursor:pointer;font-weight:800;border-radius:99px;padding:10px 16px;background:var(--ink);color:#fff}
 .hero__meta{margin-top:18px;color:var(--muted);font-weight:700;font-size:14px}
 /* feature cards */
 .band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -498,6 +511,8 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
   </div>
 </div></section>
 <div class="flicker-follow" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="Flicker, the animated mascot of The Spark by Ferrum"><defs><radialGradient id="flickerCore" cx="50%" cy="68%" r="55%"><stop offset="0%" stop-color="#FFB35C"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#E11D48"/></radialGradient></defs><g class="body-bob"><path class="arm-wave" d="M26 64 Q10 58 8 42 Q7 34 13 35 Q20 36 21 46 Q22 54 30 58 Z" fill="#E11D48"/><path d="M74 64 Q88 68 90 80 Q91 88 84 87 Q76 85 72 72 Z" fill="#E11D48"/><path class="flame" d="M50 4 Q58 18 66 24 Q62 14 68 8 Q76 22 80 38 Q88 62 76 80 Q64 96 48 96 Q30 96 21 80 Q13 64 22 46 Q27 36 34 30 Q32 20 38 12 Q41 22 46 26 Q44 14 50 4 Z" fill="#E11D48"/><path class="inner" d="M50 30 Q62 44 68 58 Q74 76 62 86 Q50 94 38 86 Q27 77 33 60 Q38 46 50 30 Z" fill="url(#flickerCore)"/><g class="eye"><ellipse cx="41" cy="64" rx="6.5" ry="8" fill="#1A1023"/><circle cx="43" cy="60" r="2.2" fill="#fff"/></g><g class="eye"><ellipse cx="60" cy="64" rx="6.5" ry="8" fill="#1A1023"/><circle cx="62" cy="60" r="2.2" fill="#fff"/></g><path d="M45 76 Q50 81 56 76" fill="none" stroke="#1A1023" stroke-width="2.6" stroke-linecap="round"/></g></svg></div>
+<div class="flicker-intro" id="flickerIntro"><div class="flicker-bubble"><b>Hi, I'm Flicker!</b><p>Introducing me — your new Spark companion, and the official mascot of The Spark by Ferrum.</p><button id="watchTrailer" type="button">Watch my trailer</button><button class="later" id="introLater" type="button">Later</button></div><svg viewBox="0 0 100 100" role="img" aria-label="Flicker, the animated mascot of The Spark by Ferrum"><defs><radialGradient id="flickerCore" cx="50%" cy="68%" r="55%"><stop offset="0%" stop-color="#FFB35C"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#E11D48"/></radialGradient></defs><g class="body-bob"><path class="arm-wave" d="M26 64 Q10 58 8 42 Q7 34 13 35 Q20 36 21 46 Q22 54 30 58 Z" fill="#E11D48"/><path d="M74 64 Q88 68 90 80 Q91 88 84 87 Q76 85 72 72 Z" fill="#E11D48"/><path class="flame" d="M50 4 Q58 18 66 24 Q62 14 68 8 Q76 22 80 38 Q88 62 76 80 Q64 96 48 96 Q30 96 21 80 Q13 64 22 46 Q27 36 34 30 Q32 20 38 12 Q41 22 46 26 Q44 14 50 4 Z" fill="#E11D48"/><path class="inner" d="M50 30 Q62 44 68 58 Q74 76 62 86 Q50 94 38 86 Q27 77 33 60 Q38 46 50 30 Z" fill="url(#flickerCore)"/><g class="eye"><ellipse cx="41" cy="64" rx="6.5" ry="8" fill="#1A1023"/><circle cx="43" cy="60" r="2.2" fill="#fff"/></g><g class="eye"><ellipse cx="60" cy="64" rx="6.5" ry="8" fill="#1A1023"/><circle cx="62" cy="60" r="2.2" fill="#fff"/></g><path d="M45 76 Q50 81 56 76" fill="none" stroke="#1A1023" stroke-width="2.6" stroke-linecap="round"/></g></svg></div>
+<div class="trailer-modal" id="trailerModal" role="dialog" aria-label="Flicker trailer"><div class="trailer-box"><video id="trailerVideo" controls playsinline preload="metadata" src="assets/flicker-trailer.mp4"></video><button id="closeTrailer" type="button">Close</button></div></div>
 </main>
 
 <footer><div class="wrap foot">
@@ -578,6 +593,26 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
   }
   window.addEventListener('scroll',onScroll,{passive:true});
   onScroll();
+})();
+</script>
+<script>
+(function(){
+  var intro=document.getElementById('flickerIntro');
+  var modal=document.getElementById('trailerModal');
+  var video=document.getElementById('trailerVideo');
+  if(!intro)return;
+  if(!sessionStorage.getItem('flickerIntroSeen')){
+    setTimeout(function(){intro.classList.add('on');},900);
+  }
+  function dismiss(){intro.classList.remove('on');sessionStorage.setItem('flickerIntroSeen','1');}
+  document.getElementById('introLater').addEventListener('click',dismiss);
+  document.getElementById('watchTrailer').addEventListener('click',function(){
+    dismiss();modal.classList.add('on');video.play().catch(function(){});
+  });
+  document.getElementById('closeTrailer').addEventListener('click',function(){
+    modal.classList.remove('on');video.pause();
+  });
+  modal.addEventListener('click',function(e){if(e.target===modal){modal.classList.remove('on');video.pause();}});
 })();
 </script>
 </body>
