@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outage Center | The Spark — Ferrum</title>
+<meta name="description" content="The Spark Outage Center: live service status, maintenance news, and what to do when The Spark is down. Nothing is deleted during maintenance.">
+<link rel="icon" href="assets/onyx.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  .status-card{max-width:760px;margin:0 auto;background:#fff;border:1px solid #EFE9E2;border-radius:20px;box-shadow:0 10px 30px rgba(26,16,35,.06);padding:26px 28px;text-align:left}
+  .status-dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:#9A93AD;vertical-align:-2px;margin-right:10px}
+  .status-dot.open{background:#1FA463}
+  .status-dot.maint{background:#E8A13A}
+  .status-big{font-family:"Baloo 2",sans-serif;font-size:clamp(26px,4vw,36px);color:#1A1023;line-height:1.15}
+  .status-sub{color:#6E6880;font-size:15px;line-height:1.6;margin-top:10px}
+  .status-meta{color:#6E6880;font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<a class="skip" href="#outage">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html" aria-label="The Spark — home"><img class="face face--tile" src="assets/onyx.svg" alt="" width="34" height="34">The Spark</a>
+    <button class="nav__menu" id="menu" aria-expanded="false" aria-label="Open menu" aria-controls="navlinks"><span></span><span></span><span></span></button>
+    <ul class="nav__links" id="navlinks">
+      <li><a href="index.html#team">Team</a></li>
+      <li><a href="index.html#app">Watch them work</a></li>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="index.html#safety">Safety</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="help.html">Help Center</a></li>
+      <li><a href="outage.html" aria-current="page">Outage Center</a></li>
+    </ul>
+    <a class="btn btn--primary btn--sm" href="help.html">Talk to Alex</a>
+  </div>
+</header>
+
+<main>
+<section id="outage" aria-labelledby="outage-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Outage Center</span>
+      <h1 id="outage-h" style="font-size:clamp(34px,5vw,52px)">The Spark Outage Center</h1>
+      <p class="lead">Is The Spark up, down, or under maintenance? This page checks the live service status and tells you plainly. No guessing, no silent shutdowns.</p>
+    </div>
+
+    <div class="status-card reveal" role="status" aria-live="polite">
+      <div class="status-big"><span class="status-dot" id="statusdot" aria-hidden="true"></span><span id="statustitle">Checking live status…</span></div>
+      <p class="status-sub" id="statussub">Asking Ferrum's service whether The Spark is open or under maintenance.</p>
+      <p class="status-meta" id="statusmeta">Last known update: December 13, 2026 — maintenance shutdown ended and the service reopened the same day.</p>
+      <p style="margin-top:18px"><button class="btn btn--primary btn--sm" id="recheck" type="button">Check again</button>
+      <a class="btn btn--sm" href="help.html">Talk to Alex</a></p>
+    </div>
+
+    <div class="team" style="grid-template-columns:1fr;max-width:760px;margin:26px auto 0">
+      <article class="tcard reveal" style="--i:0;--tint:#F1EAFB;--accent:#7C3AED">
+        <h3>Recent outage</h3>
+        <p><b>December 13, 2026 — maintenance shutdown, reopened the same day.</b> The Spark was shut down for maintenance to fix hidden software bugs found in an audit. Ferrum reopened the service later that same day. Nothing was deleted — accounts, Sparks, and data stayed.</p>
+      </article>
+      <article class="tcard reveal" style="--i:1;--tint:#FDECEF;--accent:#E11D48">
+        <h3>What maintenance means</h3>
+        <p>When The Spark is under maintenance, the app shows a maintenance screen and Spark chat is paused until Ferrum turns it back on. <b>Nothing is deleted</b> — your account, your Sparks, and your data stay. Take a break and come back when it returns; you do not need to keep retrying. <b>Alex from Ferrum Support stays reachable</b> in the app and at the <a href="help.html">Help Center</a> even during maintenance, and can tell you what to do to fix or update the app.</p>
+      </article>
+      <article class="tcard reveal" style="--i:2;--tint:#FFF4E0;--accent:#B97A12">
+        <h3>Still stuck?</h3>
+        <p>Talk to <a href="help.html">Alex at the Help Center</a> — she answers from Ferrum's guidelines and says kindly when she doesn't have information on something, instead of guessing. Prefer email? Write to <a href="mailto:thesparksbyferrum@gmail.com">thesparksbyferrum@gmail.com</a> — Alex drafts the reply and a person approves it before anything is sent. Old app version? See the <a href="minimum-version.html">Minimum Version Policy</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="index.html"><img class="face face--tile" src="assets/onyx.svg" alt="" width="34" height="34">The Spark</a><p style="margin-top:12px">The Spark is a <span class="ferrum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5 20.5 7.3v9.4L12 21.5 3.5 16.7V7.3Z" fill="#E11D48" stroke="none"/><path d="M9.5 16.5v-9h5.5M9.5 12h4" stroke="#FAFAF7" stroke-width="2.2"/></svg>FERRUM</span> project. Created by <b>Jakob</b>.</p></div>
+    <nav aria-label="Footer"><a href="index.html#team">Team</a><a href="index.html#app">Watch them work</a><a href="index.html#how">How it works</a><a href="index.html#pricing">Pricing</a><a href="pricing-policy.html">Pricing &amp; seats policy</a><a href="index.html#faq">FAQ</a><a href="changes.html">What's changing</a><a href="discuss.html">Discussion</a><a href="help.html">Help center</a><a href="outage.html">Outage center</a><a href="minimum-version.html">Minimum version</a><a href="cookies.html">Cookies</a><a href="safety.html">Safety</a><a href="https://ferrumfoundry.github.io/foundry/privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    <p style="width:100%;font-size:13px">© 2026 Ferrum. Fonts: Baloo 2 and Nunito, SIL Open Font License.</p>
+  </div>
+</footer>
+<script src="js/site.js" defer></script>
+<script>
+(function(){
+  var STATUS_URL = "https://ferrum-door.onrender.com/outagestatus";
+  var dot = document.getElementById("statusdot");
+  var title = document.getElementById("statustitle");
+  var sub = document.getElementById("statussub");
+  var meta = document.getElementById("statusmeta");
+  function show(state, live){
+    if (state === "open"){
+      dot.className = "status-dot open";
+      title.textContent = "The Spark is open";
+      sub.textContent = "The service is up — Spark chat is not under a maintenance shutdown. If the app still shows a maintenance screen, close and reopen it, and make sure you are on the latest version.";
+    } else if (state === "maintenance"){
+      dot.className = "status-dot maint";
+      title.textContent = "Under maintenance";
+      sub.textContent = "The Spark is temporarily shut down for maintenance. Nothing is deleted — take a break and come back when it returns. Alex from Ferrum Support is still reachable at the Help Center.";
+    } else {
+      dot.className = "status-dot";
+      title.textContent = "Couldn't reach the live check";
+      sub.textContent = "We couldn't confirm the live status from your browser just now, so we won't guess. Last known update: December 13, 2026 — the maintenance shutdown ended and the service reopened the same day. Alex at the Help Center can help either way.";
+    }
+    meta.textContent = live
+      ? "Live check just now, from Ferrum's service."
+      : "Last known update: December 13, 2026 — maintenance shutdown ended and the service reopened the same day.";
+  }
+  function check(){
+    title.textContent = "Checking live status…";
+    var ctl = new AbortController();
+    var t = setTimeout(function(){ ctl.abort(); }, 20000);
+    fetch(STATUS_URL, {signal: ctl.signal, cache: "no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        clearTimeout(t);
+        if (j && (j.state === "open" || j.state === "maintenance")) show(j.state, true);
+        else show("unknown", false);
+      })
+      .catch(function(){ clearTimeout(t); show("unknown", false); });
+  }
+  document.getElementById("recheck").addEventListener("click", check);
+  check();
+})();
+</script>
+</body>
+</html>
