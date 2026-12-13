@@ -549,9 +549,9 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
   var lastY=window.scrollY,ticking=false;
   function move(){
     var y=window.scrollY,dy=y-lastY;lastY=y;
-    var sway=Math.sin(y/140)*46;
-    var lean=Math.max(-16,Math.min(16,dy*.9));
-    var hop=Math.abs(Math.sin(y/90))*14;
+    var sway=0;
+    var lean=Math.max(-6,Math.min(6,dy*.35));
+    var hop=Math.abs(Math.sin(y/70))*34;
     flicker.style.transform='translate('+sway+'px,'+(-hop)+'px) rotate('+lean+'deg)';
     ticking=false;
   }
