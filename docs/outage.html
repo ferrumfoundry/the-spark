@@ -53,7 +53,7 @@
     <div class="status-card reveal" role="status" aria-live="polite">
       <div class="status-big"><span class="status-dot" id="statusdot" aria-hidden="true"></span><span id="statustitle">Checking live status…</span></div>
       <p class="status-sub" id="statussub">Asking Ferrum's service whether The Spark is open or under maintenance.</p>
-      <p class="status-meta" id="statusmeta">Last known update: December 13, 2026 — maintenance shutdown ended and the service reopened the same day.</p>
+      <p class="status-meta" id="statusmeta">Last known update: December 13, 2026 — final notice posted: the server is shutting down soon for maintenance. Finish up and save your work.</p>
       <p style="margin-top:18px"><button class="btn btn--primary btn--sm" id="recheck" type="button">Check again</button>
       <a class="btn btn--sm" href="help.html">Talk to Alex</a></p>
     </div>
@@ -61,7 +61,8 @@
     <div class="team" style="grid-template-columns:1fr;max-width:760px;margin:26px auto 0">
       <article class="tcard reveal" style="--i:0;--tint:#F1EAFB;--accent:#7C3AED">
         <h3>Recent outage</h3>
-        <p><b>December 13, 2026 — preparing to close for maintenance again.</b> Ferrum is preparing to close The Spark down for maintenance again. The service is still open right now — this is a heads-up, also posted by the moderation team in the app Inbox. No closing date or time is announced yet. When maintenance starts, nothing is deleted — account, chats and files stay — take a break and come back when it returns. Alex from Ferrum Support stays reachable in the app and at the <a href="help.html">Help Center</a>.</p>
+        <p><b>December 13, 2026 — final notice: shutting down soon for maintenance.</b> The moderation team posted the final notice in the app Inbox: The Spark server is shutting down soon for maintenance. Please finish up what you're doing and save your work now. The service is still open at the time of this notice — not shut down yet — and no exact closing date or time is announced; soon means wrap up now. When the shutdown starts, nothing is deleted — account, chats and files stay — take a break and come back when it returns. Alex from Ferrum Support stays reachable in the app and at the <a href="help.html">Help Center</a>.</p>
+        <p><b>December 13, 2026 — preparing to close for maintenance again.</b> Ferrum announced it was preparing to close The Spark down for maintenance again, with a heads-up from the moderation team in the app Inbox. That heads-up has now been followed by the final notice above.</p>
         <p><b>December 13, 2026 — maintenance shutdown, reopened the same day.</b> The Spark was shut down for maintenance to fix hidden software bugs found in an audit. Ferrum reopened the service later that same day. Nothing was deleted — accounts, Sparks, and data stayed.</p>
       </article>
       <article class="tcard reveal" style="--i:1;--tint:#FDECEF;--accent:#E11D48">
@@ -96,7 +97,7 @@
     if (state === "open"){
       dot.className = "status-dot open";
       title.textContent = "The Spark is open";
-      sub.textContent = "The service is up — Spark chat is not under a maintenance shutdown. If the app still shows a maintenance screen, close and reopen it, and make sure you are on the latest version.";
+      sub.textContent = "The service is still up right now, but final notice: it is shutting down soon for maintenance. Finish up and save your work. Nothing is deleted — account, chats and files stay.";
     } else if (state === "maintenance"){
       dot.className = "status-dot maint";
       title.textContent = "Under maintenance";
@@ -104,11 +105,11 @@
     } else {
       dot.className = "status-dot";
       title.textContent = "Couldn't reach the live check";
-      sub.textContent = "We couldn't confirm the live status from your browser just now, so we won't guess. Last known update: December 13, 2026 — the maintenance shutdown ended and the service reopened the same day. Alex at the Help Center can help either way.";
+      sub.textContent = "We couldn't confirm the live status from your browser just now, so we won't guess. Last known update: December 13, 2026 — final notice posted: the server is shutting down soon for maintenance, so finish up and save your work. Alex at the Help Center can help either way.";
     }
     meta.textContent = live
       ? "Live check just now, from Ferrum's service."
-      : "Last known update: December 13, 2026 — maintenance shutdown ended and the service reopened the same day.";
+      : "Last known update: December 13, 2026 — final notice: shutting down soon for maintenance. Finish up and save your work.";
   }
   function check(){
     title.textContent = "Checking live status…";
