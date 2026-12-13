@@ -3,25 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Outage Center | The Spark — Ferrum</title>
-<meta name="description" content="The Spark Outage Center: live service status, maintenance news, and what to do when The Spark is down. Nothing is deleted during maintenance.">
+<title>Maintenance Area — Outage Center | The Spark — Ferrum</title>
+<meta name="description" content="The Spark Maintenance Area: live service status, what bugged out, what Ferrum is fixing, and what is approved or still awaiting approval. Nothing is deleted during maintenance.">
 <link rel="icon" href="assets/onyx.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <style>
-  .status-card{max-width:760px;margin:0 auto;background:#fff;border:1px solid #EFE9E2;border-radius:20px;box-shadow:0 10px 30px rgba(26,16,35,.06);padding:26px 28px;text-align:left}
-  .status-dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:#9A93AD;vertical-align:-2px;margin-right:10px}
-  .status-dot.open{background:#1FA463}
-  .status-dot.maint{background:#E8A13A}
-  .status-big{font-family:"Baloo 2",sans-serif;font-size:clamp(26px,4vw,36px);color:#1A1023;line-height:1.15}
-  .status-sub{color:#6E6880;font-size:15px;line-height:1.6;margin-top:10px}
-  .status-meta{color:#6E6880;font-size:13px;margin-top:14px}
+  /* ===== Maintenance Area (dedicated layout; does not reuse .team/.tcard) ===== */
+  .maint{padding:118px 0 84px}
+  .maint *{min-width:0}
+  .maint-hero{position:relative;overflow:hidden;border-radius:32px;color:#fff;
+    background:linear-gradient(122deg,#BE123C 0%,#9D174D 42%,#5B21B6 100%);
+    box-shadow:0 30px 60px -28px rgba(190,18,60,.55);padding:clamp(30px,5vw,54px)}
+  .maint-hero::after{content:"";position:absolute;inset:auto -12% -70% auto;width:480px;height:480px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.20),transparent 65%);pointer-events:none}
+  .maint-hero__in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,44px);align-items:start}
+  .maint-kicker{display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:6px 14px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);color:#fff;
+    font-weight:800;font-size:13.5px;letter-spacing:.02em}
+  .maint-kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:#FBBF24;flex:none}
+  .maint-hero h1{color:#fff;font-size:clamp(34px,5.2vw,56px);font-weight:800;letter-spacing:-.015em;margin-top:18px}
+  .maint-hero .lede{color:rgba(255,255,255,.92);font-size:clamp(16px,1.6vw,19px);font-weight:600;line-height:1.6;margin-top:16px;max-width:58ch}
+  .maint-hero .lede b{color:#fff}
+  .maint-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .maint-cta .btn{justify-content:center}
+  .btn--outline-light{border:2px solid rgba(255,255,255,.65);background:transparent;color:#fff}
+  .btn--outline-light:hover{border-color:#fff;background:rgba(255,255,255,.10)}
+  /* live status card */
+  .status-card{background:#fff;color:var(--ink);border-radius:24px;padding:26px;box-shadow:0 22px 44px -18px rgba(26,16,35,.45)}
+  .status-label{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+  .status-big{display:flex;align-items:flex-start;gap:12px;font-family:var(--display);font-size:clamp(25px,3.4vw,34px);
+    font-weight:800;line-height:1.15;margin-top:10px;overflow-wrap:anywhere}
+  .status-dot{flex:none;width:17px;height:17px;border-radius:50%;background:#9A93AD;margin-top:8px;
+    box-shadow:0 0 0 5px rgba(154,147,173,.18)}
+  .status-dot.open{background:#1FA463;box-shadow:0 0 0 5px rgba(31,164,99,.16)}
+  .status-dot.maint{background:#E8A13A;box-shadow:0 0 0 5px rgba(232,161,58,.20)}
+  .status-sub{color:var(--muted);font-size:15.5px;font-weight:600;line-height:1.6;margin-top:12px}
+  .status-meta{color:var(--dim);font-size:13.5px;font-weight:700;margin-top:14px;overflow-wrap:anywhere}
+  .status-actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+  /* quick facts */
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+  .fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);padding:18px 20px}
+  .fact b{display:block;font-family:var(--display);font-size:18px;line-height:1.25;margin-bottom:4px}
+  .fact span{color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.5}
+  .fact--rose{border-top:4px solid var(--red)} .fact--violet{border-top:4px solid var(--violet)}
+  .fact--amber{border-top:4px solid #E8A13A} .fact--green{border-top:4px solid #1FA463}
+  /* sections */
+  .maint-sec{margin-top:clamp(48px,7vw,76px)}
+  .maint-sec__head{max-width:760px;margin-bottom:26px}
+  .maint-sec__head h2{margin-top:14px}
+  .maint-sec__head p{color:var(--muted);font-weight:600;margin-top:12px;line-height:1.65}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+    padding:clamp(22px,3.5vw,34px)}
+  .panel h3{font-size:21px;margin-bottom:10px}
+  .panel p{color:var(--muted);font-weight:600;line-height:1.65}
+  .panel p + p{margin-top:12px}
+  .panel a{color:var(--violet-dark);font-weight:800;overflow-wrap:anywhere}
+  .panel a.btn--primary{color:#fff}
+  .panel a.btn--ghost{color:var(--ink)}
+  /* bugged-out list */
+  .bug-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .bug{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);
+    box-shadow:var(--shadow-sm);padding:18px 20px}
+  .bug__ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:var(--tint-rose);color:var(--red-dark)}
+  .bug:nth-child(even) .bug__ic{background:var(--tint-violet);color:var(--violet-dark)}
+  .bug__ic svg{width:20px;height:20px}
+  .bug h3{font-size:17.5px;margin-bottom:4px;line-height:1.3}
+  .bug p{color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.55}
+  .bug .fixed{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;background:var(--green-bg);
+    color:#0E6B38;font-size:12.5px;font-weight:800}
+  /* fix list */
+  .fixes{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .fix{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:start;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);
+    box-shadow:var(--shadow-sm);padding:18px 20px}
+  .fix__n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;
+    background:linear-gradient(135deg,var(--red),var(--violet));font-family:var(--display);
+    font-weight:800;font-size:20px;box-shadow:0 8px 18px -6px rgba(225,29,72,.55)}
+  .fix h3{font-size:18.5px;line-height:1.3;margin-bottom:4px}
+  .fix p{color:var(--muted);font-size:15px;font-weight:600;line-height:1.6}
+  .pill{flex:none;display:inline-block;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}
+  .pill--done{background:var(--green-bg);color:#0E6B38}
+  .pill--doing{background:#FFF1D6;color:#8A5A07}
+  .pill--wait{background:var(--tint-violet);color:var(--violet-dark)}
+  /* approved vs awaiting */
+  .approve-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  .approve-card{border-radius:var(--radius);padding:clamp(22px,3.5vw,30px);border:1px solid var(--line);
+    background:var(--surface);box-shadow:var(--shadow-sm)}
+  .approve-card--yes{border-top:5px solid #1FA463}
+  .approve-card--wait{border-top:5px solid var(--violet)}
+  .approve-card h3{font-size:22px;margin-bottom:6px}
+  .approve-card>p{color:var(--muted);font-size:15px;font-weight:600;line-height:1.6;margin-bottom:14px}
+  .approve-card ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+  .approve-card li{display:flex;gap:10px;color:var(--ink-2);font-size:15.5px;font-weight:600;line-height:1.55}
+  .approve-card li svg{flex:none;width:20px;height:20px;margin-top:2px}
+  .approve-card--yes li svg{color:#15924F}
+  .approve-card--wait li svg{color:var(--violet)}
+  /* timeline + help */
+  .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  .timeline{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:0}
+  .timeline li{position:relative;padding:0 0 18px 26px;color:var(--muted);font-size:15px;font-weight:600;line-height:1.6}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{content:"";position:absolute;left:5px;top:8px;width:9px;height:9px;border-radius:50%;
+    background:linear-gradient(135deg,var(--red),var(--violet))}
+  .timeline li::after{content:"";position:absolute;left:9px;top:22px;bottom:0;width:1px;background:var(--line-2)}
+  .timeline li:last-child::after{display:none}
+  .timeline b{color:var(--ink)}
+  .help-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .crisis{margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--tint-rose);
+    border:1px solid #F6C3CF;color:var(--ink-2);font-size:15px;font-weight:600;line-height:1.6}
+  .crisis b{color:var(--red-dark)}
+  @media (max-width:920px){
+    .maint-hero__in{grid-template-columns:minmax(0,1fr)}
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bug-grid,.approve-grid,.two-col{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:600px){
+    .maint{padding-top:96px}
+    .maint-hero{border-radius:24px;padding:26px 20px}
+    .status-card{padding:22px 20px}
+    .facts{grid-template-columns:minmax(0,1fr)}
+    .fix{grid-template-columns:40px minmax(0,1fr);gap:13px;padding:16px}
+    .fix__n{width:40px;height:40px;font-size:18px}
+    .fix .pill{grid-column:2;justify-self:start}
+    .maint-cta .btn,.help-actions .btn{flex:1 1 100%}
+    .status-actions .btn{flex:1 1 auto;justify-content:center}
+  }
 </style>
 </head>
 <body>
-<a class="skip" href="#outage">Skip to content</a>
+<a class="skip" href="#maintenance">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="wrap nav__in">
@@ -42,41 +156,169 @@
 </header>
 
 <main>
-<section id="outage" aria-labelledby="outage-h">
+<div class="maint" id="maintenance">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">Outage Center</span>
-      <h1 id="outage-h" style="font-size:clamp(34px,5vw,52px)">The Spark Outage Center</h1>
-      <p class="lead">Is The Spark up, down, or under maintenance? This page checks the live service status and tells you plainly. No guessing, no silent shutdowns.</p>
+
+    <!-- ===== Hero + live status ===== -->
+    <div class="maint-hero">
+      <div class="maint-hero__in">
+        <div>
+          <span class="maint-kicker">Maintenance Area · Outage Center</span>
+          <h1>The Spark is under maintenance</h1>
+          <p class="lede">Ferrum shut The Spark down for maintenance on <b>December 13, 2026</b> to fix safety and reliability bugs found in an audit. Spark chat is paused until Ferrum turns it back on. <b>Nothing is deleted</b> — your account, chats and files stay right where they are. No reopening date or time has been announced yet, and we won't invent one.</p>
+          <div class="maint-cta">
+            <a class="btn btn--light" href="help.html">Talk to Alex</a>
+            <a class="btn btn--outline-light" href="#fixing">See what we're fixing</a>
+          </div>
+        </div>
+        <div class="status-card" role="status" aria-live="polite">
+          <p class="status-label">Live service status</p>
+          <div class="status-big"><span class="status-dot" id="statusdot" aria-hidden="true"></span><span id="statustitle">Checking live status…</span></div>
+          <p class="status-sub" id="statussub">Asking Ferrum's service whether The Spark is open or under maintenance.</p>
+          <p class="status-meta" id="statusmeta">Last known update: December 13, 2026 — shut down for maintenance. Nothing is deleted. Alex from Ferrum Support stays reachable.</p>
+          <div class="status-actions">
+            <button class="btn btn--primary btn--sm" id="recheck" type="button">Check again</button>
+            <a class="btn btn--ghost btn--sm" href="help.html">Help Center</a>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="status-card reveal" role="status" aria-live="polite">
-      <div class="status-big"><span class="status-dot" id="statusdot" aria-hidden="true"></span><span id="statustitle">Checking live status…</span></div>
-      <p class="status-sub" id="statussub">Asking Ferrum's service whether The Spark is open or under maintenance.</p>
-      <p class="status-meta" id="statusmeta">Last known update: December 13, 2026 — The Spark is now shut down for maintenance. Nothing is deleted — account, chats and files stay. Alex from Ferrum Support stays reachable.</p>
-      <p style="margin-top:18px"><button class="btn btn--primary btn--sm" id="recheck" type="button">Check again</button>
-      <a class="btn btn--sm" href="help.html">Talk to Alex</a></p>
+    <!-- ===== Quick facts ===== -->
+    <div class="facts" aria-label="Maintenance quick facts">
+      <div class="fact fact--rose"><b>Nothing is deleted</b><span>Your account, Sparks, chats and files stay during maintenance.</span></div>
+      <div class="fact fact--violet"><b>Alex stays reachable</b><span>Alex from Ferrum Support answers in the app and at the Help Center.</span></div>
+      <div class="fact fact--amber"><b>No reopen time yet</b><span>No date or time is announced. Anyone promising one is guessing.</span></div>
+      <div class="fact fact--green"><b>You can stop retrying</b><span>Take a break and come back when it returns — retrying won't speed it up.</span></div>
     </div>
 
-    <div class="team" style="grid-template-columns:1fr;max-width:760px;margin:26px auto 0">
-      <article class="tcard reveal" style="--i:0;--tint:#F1EAFB;--accent:#7C3AED">
-        <h3>Recent outage</h3>
-        <p><b>December 13, 2026 — now shut down for maintenance.</b> The Spark server is shut down for maintenance and Spark chat is paused until Ferrum turns it back on. No reopening date or time is announced yet. <b>Nothing is deleted</b> — your account, chats and files stay right where they are. Take a break and come back when it returns; you do not need to keep retrying. Alex from Ferrum Support stays reachable in the app and at the <a href="help.html">Help Center</a>.</p>
-        <p><b>December 13, 2026 — final notice: shutting down soon for maintenance.</b> The moderation team posted the final notice in the app Inbox, followed by the shutdown above.</p>
-        <p><b>December 13, 2026 — preparing to close for maintenance again.</b> Ferrum announced it was preparing to close The Spark down for maintenance again, with a heads-up from the moderation team in the app Inbox. That heads-up has now been followed by the final notice above.</p>
-        <p><b>December 13, 2026 — maintenance shutdown, reopened the same day.</b> The Spark was shut down for maintenance to fix hidden software bugs found in an audit. Ferrum reopened the service later that same day. Nothing was deleted — accounts, Sparks, and data stayed.</p>
-      </article>
-      <article class="tcard reveal" style="--i:1;--tint:#FDECEF;--accent:#E11D48">
-        <h3>What maintenance means</h3>
-        <p>When The Spark is under maintenance, the app shows a maintenance screen and Spark chat is paused until Ferrum turns it back on. <b>Nothing is deleted</b> — your account, your Sparks, and your data stay. Take a break and come back when it returns; you do not need to keep retrying. <b>Alex from Ferrum Support stays reachable</b> in the app and at the <a href="help.html">Help Center</a> even during maintenance, and can tell you what to do to fix or update the app.</p>
-      </article>
-      <article class="tcard reveal" style="--i:2;--tint:#FFF4E0;--accent:#B97A12">
-        <h3>Still stuck?</h3>
-        <p>Talk to <a href="help.html">Alex at the Help Center</a> — she answers from Ferrum's guidelines and says kindly when she doesn't have information on something, instead of guessing. Prefer email? Write to <a href="mailto:thesparksbyferrum@gmail.com">thesparksbyferrum@gmail.com</a> — Alex drafts the reply and a person approves it before anything is sent. Old app version? See the <a href="minimum-version.html">Minimum Version Policy</a>.</p>
-      </article>
-    </div>
+    <!-- ===== What bugged out ===== -->
+    <section class="maint-sec" aria-labelledby="bugged-h" style="padding:0">
+      <div class="maint-sec__head">
+        <span class="kicker">What bugged out</span>
+        <h2 id="bugged-h">What went wrong, in plain language</h2>
+        <p>An audit on December 13, 2026 found hidden bugs. Some you could see; most you couldn't — and the invisible ones are exactly why the service was shut down instead of patched quietly while running.</p>
+      </div>
+      <div class="bug-grid">
+        <article class="bug"><span class="bug__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
+          <div><h3>The age check flickered and wiped what you typed</h3><p>The age gate could redraw itself and erase your input mid-entry.</p><span class="fixed">Fixed in app v1.6.1</span></div></article>
+        <article class="bug"><span class="bug__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <div><h3>The app could get trapped on an old shutdown screen</h3><p>A saved copy of the maintenance screen could keep showing after the service came back.</p><span class="fixed">Fixed in app v1.6.4</span></div></article>
+        <article class="bug"><span class="bug__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
+          <div><h3>Alex repeated a canned answer and said the server was up</h3><p>Support could loop the same appeal reply and report the service as running while it was down.</p><span class="fixed">Fixed — Alex now reads live state</span></div></article>
+        <article class="bug"><span class="bug__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17.5v.5"/></svg></span>
+          <div><h3>Serious safety reports could silently fail</h3><p>A threat report or an under-13 report could fail to be recorded, with no sign anything went wrong.</p></div></article>
+        <article class="bug"><span class="bug__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <div><h3>Safety records could be wiped by a bad write</h3><p>Two saves landing at once, or one interrupted save, could overwrite safety records.</p></div></article>
+        <article class="bug"><span class="bug__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <div><h3>The age check could be skipped</h3><p>Chat could be reachable without a recorded age, so age restrictions might not apply.</p></div></article>
+        <article class="bug"><span class="bug__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3 4.5 6.5 4.5c2 0 3.6 1.1 5.5 3.4 1.9-2.3 3.5-3.4 5.5-3.4C21 4.5 23 8 21.5 11.7 19.5 16.4 12 21 12 21Z"/></svg></span>
+          <div><h3>Crisis help could be slowed down</h3><p>A rate limit (“slow down, too many messages”) could delay the 988 crisis response.</p></div></article>
+        <article class="bug"><span class="bug__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.5 17c.7-1.8 2-2.7 3.5-2.7s2.8.9 3.5 2.7M15 9h4M15 13h4"/></svg></span>
+          <div><h3>Identity could be faked</h3><p>The service trusted who the app <em>said</em> you were, instead of checking a signed proof.</p></div></article>
+        <article class="bug"><span class="bug__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.4 3 7.7 7 9.3 4-1.6 7-4.9 7-9.3V5.8L12 3Z"/><path d="m9.5 12 2 2 3.5-4"/></svg></span>
+          <div><h3>The safety filter could fail open</h3><p>If the filter itself broke, messages could pass through unchecked instead of being held.</p></div></article>
+        <article class="bug"><span class="bug__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 1 1 2.3 5.6M4 20v-6h6"/></svg></span>
+          <div><h3>Reboots kept killing the service</h3><p>When the machine or stack restarted, The Spark didn't always come back up on its own.</p><span class="fixed">Keeper added — auto-revives the stack</span></div></article>
+      </div>
+    </section>
+
+    <!-- ===== What we're fixing ===== -->
+    <section class="maint-sec" id="fixing" aria-labelledby="fixing-h" style="padding:0">
+      <div class="maint-sec__head">
+        <span class="kicker">What we're fixing</span>
+        <h2 id="fixing-h">The fix list, and where each item stands</h2>
+        <p>Eight items. “Done” means built and checked — not just planned. Items still waiting on a person say so plainly.</p>
+      </div>
+      <ol class="fixes">
+        <li class="fix"><span class="fix__n">1</span>
+          <div><h3>Threat and under-13 reports always get recorded</h3><p>Logging for the most serious reports was rebuilt so a failure can't pass silently.</p></div>
+          <span class="pill pill--done">Done · tested</span></li>
+        <li class="fix"><span class="fix__n">2</span>
+          <div><h3>Safety records can't be wiped by a bad save</h3><p>Safety stores now save atomically with locks, so overlapping or interrupted writes can't erase records.</p></div>
+          <span class="pill pill--done">Done</span></li>
+        <li class="fix"><span class="fix__n">3</span>
+          <div><h3>No recorded age, no chat</h3><p>A recorded age is now required, and restricted age groups are enforced by the service — not just the app screen.</p></div>
+          <span class="pill pill--done">Done</span></li>
+        <li class="fix"><span class="fix__n">4</span>
+          <div><h3>Crisis help jumps the queue</h3><p>The 988 crisis response now runs before the rate-limit throttle, so it can't be delayed. It also currently outranks the maintenance shutdown itself — that ordering is awaiting Jakob's approval.</p></div>
+          <span class="pill pill--done">Done · 1 call pending</span></li>
+        <li class="fix"><span class="fix__n">5</span>
+          <div><h3>Identity is proven, not just claimed</h3><p>Signed identity tokens are done on the server. App v1.6.6 sending its token is in progress; flipping the switch to <em>require</em> the token waits on a phone test.</p></div>
+          <span class="pill pill--doing">In progress</span></li>
+        <li class="fix"><span class="fix__n">6</span>
+          <div><h3>The safety filter fails closed</h3><p>If the filter breaks, messages are held instead of passing through unchecked.</p></div>
+          <span class="pill pill--done">Done</span></li>
+        <li class="fix"><span class="fix__n">7</span>
+          <div><h3>Phone test of app v1.6.5 / v1.6.6</h3><p>The fixed app builds need a real-phone test and Jakob's verdict before reopening.</p></div>
+          <span class="pill pill--wait">Awaiting Jakob</span></li>
+        <li class="fix"><span class="fix__n">8</span>
+          <div><h3>This page reads live status</h3><p>The Outage Center now checks Ferrum's live status service instead of relying on a hand-edited note.</p></div>
+          <span class="pill pill--done">Done · live</span></li>
+      </ol>
+    </section>
+
+    <!-- ===== Approved vs awaiting ===== -->
+    <section class="maint-sec" aria-labelledby="approval-h" style="padding:0">
+      <div class="maint-sec__head">
+        <span class="kicker">Approvals</span>
+        <h2 id="approval-h">What's approved, and what's still awaiting approval</h2>
+        <p>Nothing reopens and no rule changes on a guess. These are the actual decision lines as of December 13, 2026.</p>
+      </div>
+      <div class="approve-grid">
+        <article class="approve-card approve-card--yes">
+          <h3>Approved</h3>
+          <p>Decided by Jakob, founder of Ferrum, and already acted on.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span><b>The maintenance shutdown itself</b> — ordered December 13, 2026. Spark chat stays paused until he says reopen.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span><b>Fixes 1–6 and 8</b> — approved and worked: report logging, atomic safety stores, recorded-age enforcement, crisis-before-throttle, signed identity tokens, fail-closed filter, and live outage status.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span><b>Nothing deleted, Alex reachable</b> — accounts, chats and files stay; support stays open during maintenance.</span></li>
+          </ul>
+        </article>
+        <article class="approve-card approve-card--wait">
+          <h3>Awaiting Jakob's approval</h3>
+          <p>Not decided yet. These do not happen until Jakob calls them.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>Reopening The Spark</b> — no date or time is set, and none will be announced until he approves it.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>Crisis help outranking the shutdown</b> — whether the 988 response should answer even while the service is shut down (fix 4).</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>The 21+ extra</b> — what, if anything, the 21-and-over age group gets beyond full access.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>Phone-test verdict</b> — his call on app v1.6.5 / v1.6.6 from a real phone (fix 7), which also gates requiring identity tokens (fix 5).</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Timeline + help ===== -->
+    <section class="maint-sec" aria-labelledby="next-h" style="padding:0">
+      <div class="maint-sec__head">
+        <span class="kicker">Timeline &amp; help</span>
+        <h2 id="next-h">How we got here, and what to do now</h2>
+      </div>
+      <div class="two-col">
+        <article class="panel">
+          <h3>December 13, 2026</h3>
+          <ul class="timeline">
+            <li><b>Maintenance shutdown, reopened the same day.</b> The Spark was shut down to fix hidden bugs from an audit, then reopened later that day. Nothing was deleted.</li>
+            <li><b>Preparing to close again.</b> Ferrum announced it was preparing to close for maintenance again, with a heads-up from the moderation team in the app Inbox.</li>
+            <li><b>Final notice.</b> The moderation team posted the final “shutting down soon for maintenance” notice in the app Inbox.</li>
+            <li><b>Shut down for maintenance.</b> Spark chat is paused until Ferrum turns it back on. No reopening date or time is announced yet. Nothing is deleted, and Alex stays reachable.</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>Still stuck, or need a person?</h3>
+          <p>Talk to <a href="help.html">Alex at the Help Center</a> — she answers from Ferrum's guidelines, reads the live service state, and says kindly when she doesn't have information instead of guessing.</p>
+          <p>Prefer email? Write to <a href="mailto:thesparksbyferrum@gmail.com">thesparksbyferrum@gmail.com</a> — Alex drafts the reply and a person approves it before anything is sent. On an old app version? See the <a href="minimum-version.html">Minimum Version Policy</a>.</p>
+          <div class="help-actions">
+            <a class="btn btn--primary btn--sm" href="help.html">Talk to Alex</a>
+            <a class="btn btn--ghost btn--sm" href="mailto:thesparksbyferrum@gmail.com">Email Ferrum Support</a>
+          </div>
+          <p class="crisis"><b>In crisis right now?</b> In the US, call or text <b>988</b> any time, or call <b>911</b> in an emergency. You don't need The Spark to be up to get help.</p>
+        </article>
+      </div>
+    </section>
+
   </div>
-</section>
+</div>
 </main>
 
 <footer>
@@ -94,36 +336,39 @@
   var title = document.getElementById("statustitle");
   var sub = document.getElementById("statussub");
   var meta = document.getElementById("statusmeta");
-  function show(state, live){
+  function show(state, live, message, latest){
     if (state === "open"){
       dot.className = "status-dot open";
       title.textContent = "The Spark is open";
-      sub.textContent = "The service is up right now. Nothing is deleted — account, chats and files stay.";
+      sub.textContent = message || "The service is up right now. Nothing is deleted — account, chats and files stay.";
     } else if (state === "maintenance"){
       dot.className = "status-dot maint";
       title.textContent = "Under maintenance";
-      sub.textContent = "The Spark is now shut down for maintenance and Spark chat is paused. Nothing is deleted — account, chats and files stay. Take a break and come back when it returns. Alex from Ferrum Support stays reachable in the app and at the Help Center.";
+      sub.textContent = message || "The Spark is shut down for maintenance and Spark chat is paused. Nothing is deleted — account, chats and files stay. Take a break and come back when it returns. Alex from Ferrum Support stays reachable in the app and at the Help Center.";
     } else {
       dot.className = "status-dot";
       title.textContent = "Couldn't reach the live check";
-      sub.textContent = "We couldn't confirm the live status from your browser just now, so we won't guess. Last known update: December 13, 2026 — The Spark is now shut down for maintenance. Nothing is deleted — account, chats and files stay. Alex at the Help Center stays reachable.";
+      sub.textContent = "We couldn't confirm the live status from your browser just now, so we won't guess. Last known update: December 13, 2026 — The Spark is shut down for maintenance. Nothing is deleted — account, chats and files stay. Alex at the Help Center stays reachable.";
     }
-    meta.textContent = live
-      ? "Live check just now, from Ferrum's service."
-      : "Last known update: December 13, 2026 — now shut down for maintenance. Nothing is deleted.";
+    var bits = [];
+    bits.push(live ? "Live check just now, from Ferrum's service."
+                   : "Last known update: December 13, 2026 — shut down for maintenance. Nothing is deleted.");
+    if (latest) bits.push("Latest app version: v" + latest + ".");
+    meta.textContent = bits.join(" ");
   }
   function check(){
     title.textContent = "Checking live status…";
     var ctl = new AbortController();
-    var t = setTimeout(function(){ ctl.abort(); }, 20000);
+    var t = setTimeout(function(){ ctl.abort(); }, 25000);
     fetch(STATUS_URL, {signal: ctl.signal, cache: "no-store"})
-      .then(function(r){ return r.json(); })
+      .then(function(r){ if (!r.ok) throw new Error("status " + r.status); return r.json(); })
       .then(function(j){
         clearTimeout(t);
-        if (j && (j.state === "open" || j.state === "maintenance")) show(j.state, true);
-        else show("unknown", false);
+        if (j && (j.state === "open" || j.state === "maintenance"))
+          show(j.state, true, typeof j.message === "string" ? j.message : "", j.latest || "");
+        else show("unknown", false, "", "");
       })
-      .catch(function(){ clearTimeout(t); show("unknown", false); });
+      .catch(function(){ clearTimeout(t); show("unknown", false, "", ""); });
   }
   document.getElementById("recheck").addEventListener("click", check);
   check();
